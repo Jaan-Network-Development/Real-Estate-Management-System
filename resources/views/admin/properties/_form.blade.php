@@ -1,0 +1,96 @@
+@php
+    $selectedCategories = old('categories', $property->categories->pluck('id')->all());
+    $selectedAmenities = old('amenities', $property->amenities->pluck('id')->all());
+@endphp
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+    <x-card>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="grid-column:1 / -1;">
+                <x-form.label for="title">Title</x-form.label>
+                <x-form.input name="title" :value="$property->title" required />
+            </div>
+
+            <div>
+                <x-form.label for="type">Type</x-form.label>
+                <x-form.select name="type" :value="$property->type" :options="['house' => 'House', 'land' => 'Land', 'apartment' => 'Apartment', 'commercial' => 'Commercial']" />
+            </div>
+
+            <div>
+                <x-form.label for="location_id">Location</x-form.label>
+                <x-form.select name="location_id" :value="$property->location_id" placeholder="— Select —" :options="$locations->pluck('name', 'id')" />
+            </div>
+
+            <div>
+                <x-form.label for="size_value">Size</x-form.label>
+                <x-form.input type="number" step="0.01" name="size_value" :value="$property->size_value" />
+            </div>
+
+            <div>
+                <x-form.label for="size_unit">Size unit</x-form.label>
+                <x-form.select name="size_unit" :value="$property->size_unit" :options="['perches' => 'Perches', 'sqft' => 'Sq.ft']" />
+            </div>
+
+            <div>
+                <x-form.label for="bedrooms">Bedrooms</x-form.label>
+                <x-form.input type="number" name="bedrooms" :value="$property->bedrooms" />
+            </div>
+
+            <div>
+                <x-form.label for="bathrooms">Bathrooms</x-form.label>
+                <x-form.input type="number" name="bathrooms" :value="$property->bathrooms" />
+            </div>
+
+            <div style="grid-column:1 / -1;">
+                <x-form.label for="description">Description</x-form.label>
+                <x-form.textarea name="description" :rows="5">{{ $property->description }}</x-form.textarea>
+            </div>
+        </div>
+    </x-card>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+        <x-card>
+            <x-form.label for="status">Status</x-form.label>
+            <x-form.select name="status" :value="$property->status ?: 'draft'" :options="['draft' => 'Draft', 'available' => 'Available', 'reserved' => 'Reserved', 'sold' => 'Sold']" />
+
+            <div style="margin-top:16px;">
+                <x-form.label for="price">Price (LKR)</x-form.label>
+                <x-form.input type="number" step="0.01" name="price" :value="$property->price" />
+            </div>
+
+            <div style="margin-top:16px;">
+                <x-form.label for="agent_id">Agent</x-form.label>
+                <x-form.select name="agent_id" :value="$property->agent_id" placeholder="— Unassigned —" :options="$agents->pluck('name', 'id')" />
+            </div>
+
+            <div style="margin-top:16px;">
+                <x-form.label for="listed_date">Listed date</x-form.label>
+                <x-form.input type="date" name="listed_date" :value="optional($property->listed_date)->format('Y-m-d') ?? now()->format('Y-m-d')" />
+            </div>
+        </x-card>
+
+        <x-card>
+            <x-form.label>Categories</x-form.label>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+                @foreach($categories as $category)
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A5450;">
+                        <input type="checkbox" name="categories[]" value="{{ $category->id }}" @checked(in_array($category->id, $selectedCategories))>
+                        {{ $category->name }}
+                    </label>
+                @endforeach
+            </div>
+        </x-card>
+
+        <x-card>
+            <x-form.label>Amenities</x-form.label>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+                @foreach($amenities as $amenity)
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A5450;">
+                        <input type="checkbox" name="amenities[]" value="{{ $amenity->id }}" @checked(in_array($amenity->id, $selectedAmenities))>
+                        {{ $amenity->name }}
+                    </label>
+                @endforeach
+            </div>
+        </x-card>
+    </div>
+</div>

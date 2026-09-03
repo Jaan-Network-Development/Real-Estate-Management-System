@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\BookingFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Fillable(['customer_id', 'property_id', 'agent_id', 'scheduled_at', 'channel', 'status', 'notes'])]
+class Booking extends Model
+{
+    /** @use HasFactory<BookingFactory> */
+    use HasFactory;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'scheduled_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<Customer, $this>
+     */
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    /**
+     * @return BelongsTo<Property, $this>
+     */
+    public function property(): BelongsTo
+    {
+        return $this->belongsTo(Property::class);
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function agent(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'agent_id');
+    }
+
+    public function statusColor(): array
+    {
+        return match ($this->status) {
+            'confirmed' => ['bg' => '#E7F3EC', 'text' => '#157347'],
+            'pending' => ['bg' => '#FDF3E2', 'text' => '#B4780D'],
+            'cancelled' => ['bg' => '#FDECEA', 'text' => '#B42318'],
+            'completed' => ['bg' => '#F0F2F1', 'text' => '#808B86'],
+            'noshow' => ['bg' => '#FDECEA', 'text' => '#B42318'],
+            default => ['bg' => '#F0F2F1', 'text' => '#808B86'],
+        };
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            'noshow' => 'No-show',
+            default => ucfirst($this->status),
+        };
+    }
+}

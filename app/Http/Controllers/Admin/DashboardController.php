@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Booking;
+use App\Models\FacebookPost;
+use App\Models\Inquiry;
+use App\Models\Property;
+use App\Models\User;
+use Illuminate\Support\Carbon;
+use Illuminate\View\View;
+
+class DashboardController extends Controller
+{
+    public function index(): View
+    {
+        $totalProperties = Property::count();
+        $available = Property::where('status', 'available')->count();
+        $reserved = Property::where('status', 'reserved')->count();
+        $sold = Property::where('status', 'sold')->count();
+
+        $now = Carbon::now();
+        $thisMonthStart = $now->copy()->startOfMonth();
+        $lastMonthStart = $now->copy()->subMonthNoOverflow()->startOfMonth();
+        $lastMonthEnd = $now->copy()->subMonthNoOverflow()->endOfMonth();
+
+        $bookingsThisMonth = Booking::where('scheduled_at', '>=', $thisMonthStart)->count();
+        $bookingsLastMonth = Booking::whereBetween('scheduled_at', [$lastMonthStart, $lastMonthEnd])->count();
+        $bookingsDelta = $bookingsLastMonth > 0
+            ? round((($bookingsThisMonth - $bookingsLastMonth) / $bookingsLastMonth) * 100, 1)
+            : null;
+
+        $valueSoldTotal = (float) Property::where('status', 'sold')->sum('price');
+        $valueSoldThisMonth = (float) Property::where('status', 'sold')->where('sold_at', '>=', $thisMonthStart)->sum('price');
+        $valueSoldLastMonth = (float) Property::where('status', 'sold')->whereBetween('sold_at', [$lastMonthStart, $lastMonthEnd])->sum('price');
+        $valueSoldDelta = $valueSoldLastMonth > 0
+            ? round((($valueSoldThisMonth - $valueSoldLastMonth) / $valueSoldLastMonth) * 100, 1)
+            : null;
+
+        $activeInquiries = Inquiry::whereIn('status', ['new', 'unattended'])->count();
+        $unattendedInquiries = Inquiry::where('status', 'unattended')->count();
+
+        $months = collect(range(11, 0))->map(function (int $offset) {
+            $month = Carbon::now()->subMonthsNoOverflow($offset);
+
+            return [
+                'label' => $month->format('M'),
+                'bookings' => Booking::whereYear('scheduled_at', $month->year)->whereMonth('scheduled_at', $month->month)->count(),
+                'value_sold' => (float) Property::where('status', 'sold')->whereYear('sold_at', $month->year)->whereMonth('sold_at', $month->month)->sum('price'),
+            ];
+        });
+        $maxBookings = max(1, $months->max('bookings'));
+        $maxValueSold = max(1, $months->max('value_sold'));
+
+        $recentBookings = Booking::with(['customer', 'property'])->latest('scheduled_at')->take(5)->get();
+
+        $topAgents = User::where('role', 'agent')
+            ->withCount('bookings')
+            ->get()
+            ->map(function (User $agent) {
+                $agent->value_closed = (float) Property::where('agent_id', $agent->id)->where('status', 'sold')->sum('price');
+
+                return $agent;
+            })
+            ->sortByDesc('value_closed')
+            ->take(4)
+            ->values();
+        $maxAgentValue = max(1, $topAgents->max('value_closed'));
+
+        $newProperties = Property::with('location')->latest('listed_date')->take(4)->get();
+
+        $activity = collect()
+            ->merge(Property::with('agent')->latest('created_at')->take(2)->get()->map(fn (Property $p) => [
+                'color' => '#0B6B4F',
+                'text' => ($p->agent?->name ?? 'An agent')." listed <strong>{$p->title}</strong>",
+                'at' => $p->created_at,
+            ]))
+            ->merge(Booking::with(['customer'])->where('status', 'confirmed')->latest('updated_at')->take(2)->get()->map(fn (Booking $b) => [
+                'color' => '#1D6FA5',
+                'text' => "<strong>{$b->customer->name}</strong> confirmed a booking",
+                'at' => $b->updated_at,
+            ]))
+            ->merge(FacebookPost::with('property')->where('status', 'published')->latest('published_at')->take(2)->get()->map(fn (FacebookPost $f) => [
+                'color' => '#1D6FA5',
+                'text' => 'Facebook post published for <strong>'.($f->property->title ?? 'a listing').'</strong>',
+                'at' => $f->published_at,
+            ]))
+            ->sortByDesc('at')
+            ->take(4)
+            ->values();
+
+        return view('admin.dashboard.index', [
+            'totalProperties' => $totalProperties,
+            'available' => $available,
+            'reserved' => $reserved,
+            'sold' => $sold,
+            'bookingsThisMonth' => $bookingsThisMonth,
+            'bookingsLastMonth' => $bookingsLastMonth,
+            'bookingsDelta' => $bookingsDelta,
+            'valueSoldTotal' => $valueSoldTotal,
+            'valueSoldDelta' => $valueSoldDelta,
+            'activeInquiries' => $activeInquiries,
+            'unattendedInquiries' => $unattendedInquiries,
+            'months' => $months,
+            'maxBookings' => $maxBookings,
+            'maxValueSold' => $maxValueSold,
+            'recentBookings' => $recentBookings,
+            'topAgents' => $topAgents,
+            'maxAgentValue' => $maxAgentValue,
+            'newProperties' => $newProperties,
+            'activity' => $activity,
+        ]);
+    }
+}

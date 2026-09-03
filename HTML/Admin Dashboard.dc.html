@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;-webkit-font-smoothing:antialiased;}
+  * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+  .num{ font-variant-numeric: tabular-nums; }
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb{ background:#CBD2CD; border-radius:8px; }
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:#F6F7F6;color:#0E1512;">
+
+  <!-- resources/views/partials/sidebar.blade.php -->
+  <div style="width:{{ sidebarWidth }};flex-shrink:0;background:#FFFFFF;border-right:1px solid #E3E7E4;display:flex;flex-direction:column;transition:width 200ms ease-out;">
+    <div style="height:64px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #E3E7E4;">
+      <div style="width:32px;height:32px;border-radius:8px;background:#0B6B4F;flex-shrink:0;"></div>
+      <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;letter-spacing:-0.01em;">JAAN Estates</div>
+      </sc-if>
+    </div>
+
+    <div style="flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:20px;">
+      <div>
+        <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Overview</div>
+        </sc-if>
+        <div onClick="{{ setDashboard }}" style="{{ dashboardNavStyle }}">
+          <div style="width:16px;height:16px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;flex-shrink:0;">
+            <div style="background:currentColor;border-radius:1.5px;"></div><div style="background:currentColor;border-radius:1.5px;opacity:0.55;"></div>
+            <div style="background:currentColor;border-radius:1.5px;opacity:0.55;"></div><div style="background:currentColor;border-radius:1.5px;"></div>
+          </div>
+          <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Dashboard</span></sc-if>
+        </div>
+      </div>
+
+      <div>
+        <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Inventory</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div onClick="{{ setProperties }}" style="{{ propertiesNavStyle }}">
+            <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:2px;top:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:6px solid currentColor;"></div>
+              <div style="position:absolute;left:2px;top:6px;width:12px;height:8px;border:1.5px solid currentColor;border-top:none;border-radius:0 0 2px 2px;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Properties</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:50%;top:3px;bottom:3px;width:1.5px;background:currentColor;transform:translateX(-50%);"></div>
+              <div style="position:absolute;top:50%;left:3px;right:3px;height:1.5px;background:currentColor;transform:translateY(-50%);"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Add Property</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:50%;top:0;width:1.5px;height:9px;background:currentColor;transform:translateX(-50%);"></div>
+              <div style="position:absolute;left:50%;top:8px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;transform:translateX(-50%);"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>CSV Import</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;display:flex;flex-direction:column;gap:3px;justify-content:center;flex-shrink:0;">
+              <div style="width:100%;height:2px;background:currentColor;border-radius:1px;"></div>
+              <div style="width:70%;height:2px;background:currentColor;border-radius:1px;opacity:0.6;"></div>
+              <div style="width:85%;height:2px;background:currentColor;border-radius:1px;opacity:0.6;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Categories &amp; Amenities</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:50%;top:50%;width:5px;height:5px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%);"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Locations</span></sc-if>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Sales</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div onClick="{{ setBookings }}" style="{{ bookingsNavStyle }}">
+            <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:0;right:0;top:0;height:4px;background:currentColor;border-radius:3px 3px 0 0;opacity:0.85;"></div>
+              <div style="position:absolute;left:4px;bottom:3px;width:4px;height:4px;border-radius:50%;background:currentColor;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Bookings</span></sc-if>
+          </div>
+          <div onClick="{{ setCalendar }}" style="{{ calendarNavStyle }}">
+            <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:0;right:0;top:0;height:4px;background:currentColor;border-radius:3px 3px 0 0;opacity:0.85;"></div>
+              <div style="position:absolute;left:3px;top:8px;width:2px;height:2px;background:currentColor;"></div>
+              <div style="position:absolute;left:7px;top:8px;width:2px;height:2px;background:currentColor;"></div>
+              <div style="position:absolute;left:11px;top:8px;width:2px;height:2px;background:currentColor;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Calendar</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:50%;top:0;width:6px;height:6px;border-radius:50%;background:currentColor;transform:translateX(-50%);"></div>
+              <div style="position:absolute;left:50%;bottom:0;width:12px;height:7px;border-radius:6px 6px 0 0;background:currentColor;opacity:0.8;transform:translateX(-50%);"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Customers</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;display:flex;align-items:flex-end;gap:2px;flex-shrink:0;">
+              <div style="width:3px;height:6px;background:currentColor;opacity:0.55;"></div>
+              <div style="width:3px;height:11px;background:currentColor;"></div>
+              <div style="width:3px;height:8px;background:currentColor;opacity:0.8;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Inquiries Pipeline</span></sc-if>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Marketing</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div onClick="{{ setFacebook }}" style="{{ facebookNavStyle }}">
+            <div style="width:16px;height:16px;border-radius:50%;background:currentColor;opacity:0.85;flex-shrink:0;"></div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Facebook Publishing</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:2px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:3px;right:3px;top:4px;height:1.5px;background:currentColor;"></div>
+              <div style="position:absolute;left:3px;right:3px;top:7.5px;height:1.5px;background:currentColor;opacity:0.6;"></div>
+              <div style="position:absolute;left:3px;right:6px;top:11px;height:1.5px;background:currentColor;opacity:0.6;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Post Composer</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:50%;top:50%;width:1.5px;height:5px;background:currentColor;transform-origin:bottom;transform:translate(-50%,-100%);"></div>
+              <div style="position:absolute;left:50%;top:50%;width:4px;height:1.5px;background:currentColor;transform-origin:left;transform:translate(0,-50%);"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Scheduled Posts</span></sc-if>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Insights</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div onClick="{{ setReports }}" style="{{ reportsNavStyle }}">
+            <div style="width:16px;height:16px;display:flex;align-items:flex-end;gap:2px;flex-shrink:0;">
+              <div style="width:3px;height:5px;background:currentColor;opacity:0.5;"></div>
+              <div style="width:3px;height:9px;background:currentColor;opacity:0.75;"></div>
+              <div style="width:3px;height:13px;background:currentColor;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Reports</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;bottom:0;left:0;width:3px;height:6px;background:currentColor;opacity:0.5;"></div>
+              <div style="position:absolute;bottom:0;left:6px;width:3px;height:10px;background:currentColor;opacity:0.75;"></div>
+              <div style="position:absolute;bottom:0;left:12px;width:3px;height:14px;background:currentColor;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Agent Performance</span></sc-if>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Manage</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:18px;height:16px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:0;top:2px;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:0.7;"></div>
+              <div style="position:absolute;left:6px;top:2px;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Agents &amp; Users</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:3px;top:0;width:10px;height:6px;border:1.5px solid currentColor;border-bottom:none;border-radius:6px 6px 0 0;"></div>
+              <div style="position:absolute;left:1px;top:6px;width:14px;height:9px;background:currentColor;border-radius:2px;opacity:0.85;"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Roles &amp; Permissions</span></sc-if>
+          </div>
+          <div style="height:40px;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 10px;color:#4A5450;font-size:14px;font-weight:500;cursor:default;">
+            <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
+              <div style="position:absolute;left:3px;top:3px;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;"></div>
+              <div style="position:absolute;left:50%;top:0;width:1.5px;height:3px;background:currentColor;transform:translateX(-50%);"></div>
+              <div style="position:absolute;left:50%;bottom:0;width:1.5px;height:3px;background:currentColor;transform:translateX(-50%);"></div>
+              <div style="position:absolute;top:50%;left:0;width:3px;height:1.5px;background:currentColor;transform:translateY(-50%);"></div>
+              <div style="position:absolute;top:50%;right:0;width:3px;height:1.5px;background:currentColor;transform:translateY(-50%);"></div>
+            </div>
+            <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}"><span>Settings</span></sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #E3E7E4;padding:12px;display:flex;align-items:center;gap:10px;">
+      <div style="width:32px;height:32px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">NP</div>
+      <sc-if value="{{ sidebarExpanded }}" hint-placeholder-val="{{ true }}">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:600;color:#0E1512;">Nuwan Perera</div>
+          <div style="font-size:11px;color:#808B86;">Admin</div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- main -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+
+    <!-- resources/views/partials/topbar.blade.php -->
+    <div style="height:64px;flex-shrink:0;background:#FFFFFF;border-bottom:1px solid #E3E7E4;display:flex;align-items:center;padding:0 24px;gap:16px;position:sticky;top:0;z-index:10;">
+      <div onClick="{{ toggleSidebar }}" style="width:32px;height:32px;border-radius:8px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+        <div style="width:14px;height:2px;background:#4A5450;box-shadow:0 -4px 0 #4A5450, 0 4px 0 #4A5450;"></div>
+      </div>
+      <div style="width:1px;height:24px;background:#E3E7E4;"></div>
+      <div style="flex:1;max-width:360px;height:36px;border-radius:8px;background:#F0F2F1;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;gap:8px;color:#808B86;font-size:13px;">
+        <span>Search properties, customers, bookings…</span>
+        <span style="margin-left:auto;font-size:11px;border:1px solid #CBD2CD;border-radius:4px;padding:1px 5px;color:#808B86;">⌘K</span>
+      </div>
+      <div style="flex:1;"></div>
+      <div style="height:36px;border-radius:8px;background:#0B6B4F;color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 14px;gap:6px;cursor:pointer;">
+        <span>+ New</span>
+      </div>
+      <div style="width:36px;height:36px;border-radius:8px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;">
+        <div style="width:16px;height:16px;border-radius:999px;border:1.5px solid #4A5450;"></div>
+        <div style="position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:999px;background:#B42318;border:1.5px solid #FFFFFF;"></div>
+      </div>
+      <div style="width:32px;height:32px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;">NP</div>
+    </div>
+
+    <!-- content -->
+    <div style="flex:1;overflow-y:auto;">
+      <div style="max-width:1440px;margin:0 auto;padding:32px;">
+
+        <!-- ===== DASHBOARD ===== -->
+        <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="font-size:12px;color:#808B86;margin-bottom:6px;">Admin / Dashboard</div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;">
+              <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0;">Dashboard</h1>
+              <div style="font-size:13px;color:#808B86;">Tuesday, 3 September 2026</div>
+            </div>
+
+            <!-- KPI row -->
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px;">
+              <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Total Properties</div>
+                <div class="num" style="font-size:32px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">348</div>
+                <div style="display:flex;height:6px;border-radius:4px;overflow:hidden;margin:12px 0 8px;background:#F0F2F1;">
+                  <div style="width:60%;background:#157347;"></div>
+                  <div style="width:17%;background:#B4780D;"></div>
+                  <div style="width:23%;background:#808B86;"></div>
+                </div>
+                <div style="display:flex;gap:12px;font-size:12px;color:#808B86;flex-wrap:wrap;">
+                  <span>210 Available</span><span>58 Reserved</span><span>80 Sold</span>
+                </div>
+              </div>
+
+              <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Bookings This Month</div>
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                  <div class="num" style="font-size:32px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">126</div>
+                  <div style="font-size:12px;font-weight:600;color:#157347;background:#E7F3EC;border-radius:999px;padding:2px 8px;">▲ 18%</div>
+                </div>
+                <div style="font-size:12px;color:#808B86;margin:12px 0 4px;">vs 107 last month</div>
+                <svg width="100%" height="36" viewBox="0 0 200 36" preserveAspectRatio="none" style="margin-top:6px;">
+                  <polyline points="0,30 25,26 50,28 75,20 100,22 125,14 150,16 175,8 200,6" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Revenue / Value Sold</div>
+                <div class="num" style="font-size:32px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">LKR 842.5M</div>
+                <div style="font-size:12px;font-weight:600;color:#157347;background:#E7F3EC;border-radius:999px;padding:2px 8px;display:inline-block;margin:10px 0 4px;">▲ 9.4%</div>
+                <svg width="100%" height="36" viewBox="0 0 200 36" preserveAspectRatio="none" style="margin-top:6px;">
+                  <polyline points="0,28 25,24 50,26 75,18 100,20 125,10 150,12 175,4 200,2" fill="none" stroke="#C2703F" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Active Inquiries</div>
+                <div class="num" style="font-size:32px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">47</div>
+                <div style="font-size:12px;color:#B42318;font-weight:600;margin-top:12px;cursor:pointer;text-decoration:underline;">12 unattended →</div>
+              </div>
+            </div>
+
+            <!-- chart row -->
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px;">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                  <div style="font-size:15px;font-weight:600;">Sales performance</div>
+                  <div style="display:flex;gap:4px;background:#F0F2F1;border-radius:8px;padding:2px;">
+                    <div style="{{ range7DStyle }}">7D</div>
+                    <div style="{{ range30DStyle }}">30D</div>
+                    <div style="{{ range90DStyle }}">90D</div>
+                    <div style="{{ range12MStyle }}">12M</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:10px;height:180px;padding:0 4px;position:relative;">
+                  <svg width="100%" height="180" viewBox="0 0 480 180" preserveAspectRatio="none" style="position:absolute;left:0;top:0;">
+                    <polyline points="20,150 60,140 100,145 140,120 180,125 220,95 260,100 300,70 340,80 380,50 420,55 460,30" fill="none" stroke="#C2703F" stroke-width="2.5"/>
+                  </svg>
+                  <div style="display:flex;align-items:flex-end;gap:18px;width:100%;height:100%;">
+                    <div style="width:20px;height:60%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:52%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:65%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:48%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:70%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:58%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div width:20px;height:75%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:62%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:80%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:68%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:85%;background:#E8F2EE;border-radius:4px 4px 0 0;"></div>
+                    <div style="width:20px;height:90%;background:#0B6B4F;border-radius:4px 4px 0 0;"></div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:#808B86;margin-top:8px;padding:0 4px;">
+                  <span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span>
+                </div>
+                <div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#4A5450;">
+                  <div style="display:flex;align-items:center;gap:6px;"><div style="width:10px;height:10px;border-radius:2px;background:#E8F2EE;border:1px solid #0B6B4F;"></div>Bookings</div>
+                  <div style="display:flex;align-items:center;gap:6px;"><div style="width:10px;height:2px;background:#C2703F;"></div>Value sold</div>
+                </div>
+              </div>
+
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Property status</div>
+                <div style="display:flex;justify-content:center;margin-bottom:16px;">
+                  <div style="width:140px;height:140px;border-radius:999px;background:conic-gradient(#157347 0% 60%, #B4780D 60% 77%, #CBD2CD 77% 100%);display:flex;align-items:center;justify-content:center;position:relative;">
+                    <div style="width:96px;height:96px;border-radius:999px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                      <div class="num" style="font-size:22px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">348</div>
+                      <div style="font-size:11px;color:#808B86;">Total</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#157347;"></div>
+                    <span style="flex:1;color:#4A5450;">Available</span><span class="num" style="font-weight:600;">210 · 60%</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#B4780D;"></div>
+                    <span style="flex:1;color:#4A5450;">Reserved</span><span class="num" style="font-weight:600;">58 · 17%</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#CBD2CD;"></div>
+                    <span style="flex:1;color:#4A5450;">Sold</span><span class="num" style="font-weight:600;">80 · 23%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- bookings + agents -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Recent bookings</div>
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                  <thead>
+                    <tr style="text-align:left;color:#808B86;">
+                      <th style="padding:8px 4px;font-weight:500;border-bottom:1px solid #E3E7E4;">Customer</th>
+                      <th style="padding:8px 4px;font-weight:500;border-bottom:1px solid #E3E7E4;">Property</th>
+                      <th style="padding:8px 4px;font-weight:500;border-bottom:1px solid #E3E7E4;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid #E3E7E4;">
+                      <td style="padding:10px 4px;">Dilani Fernando</td>
+                      <td style="padding:10px 4px;color:#4A5450;">3BR House, Nugegoda</td>
+                      <td style="padding:10px 4px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #E3E7E4;">
+                      <td style="padding:10px 4px;">Ashan Jayasuriya</td>
+                      <td style="padding:10px 4px;color:#4A5450;">Land, 12p, Malabe</td>
+                      <td style="padding:10px 4px;"><span style="background:#FDF3E2;color:#B4780D;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Pending</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #E3E7E4;">
+                      <td style="padding:10px 4px;">Tharushi Bandara</td>
+                      <td style="padding:10px 4px;color:#4A5450;">Apartment, Battaramulla</td>
+                      <td style="padding:10px 4px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #E3E7E4;">
+                      <td style="padding:10px 4px;">Rizwan Farook</td>
+                      <td style="padding:10px 4px;color:#4A5450;">Commercial, Colombo 03</td>
+                      <td style="padding:10px 4px;"><span style="background:#FDECEA;color:#B42318;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Cancelled</span></td>
+                    </tr>
+                    <tr>
+                      <td style="padding:10px 4px;">Nuwan Perera</td>
+                      <td style="padding:10px 4px;color:#4A5450;">4BR House, Kandy</td>
+                      <td style="padding:10px 4px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Confirmed</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Top performing agents</div>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:24px;text-align:center;font-size:12px;color:#808B86;">1</div>
+                    <div style="width:28px;height:28px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;">AJ</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:13px;font-weight:600;">Ashan Jayasuriya</div>
+                      <div style="height:4px;background:#F0F2F1;border-radius:2px;margin-top:4px;"><div style="width:92%;height:100%;background:#0B6B4F;border-radius:2px;"></div></div>
+                    </div>
+                    <div style="text-align:right;font-size:12px;color:#4A5450;">
+                      <div class="num" style="font-weight:600;">31</div>
+                      <div class="num" style="color:#808B86;">LKR 186M</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:24px;text-align:center;font-size:12px;color:#808B86;">2</div>
+                    <div style="width:28px;height:28px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;">DF</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:13px;font-weight:600;">Dilani Fernando</div>
+                      <div style="height:4px;background:#F0F2F1;border-radius:2px;margin-top:4px;"><div style="width:80%;height:100%;background:#0B6B4F;border-radius:2px;"></div></div>
+                    </div>
+                    <div style="text-align:right;font-size:12px;color:#4A5450;">
+                      <div class="num" style="font-weight:600;">27</div>
+                      <div class="num" style="color:#808B86;">LKR 161M</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:24px;text-align:center;font-size:12px;color:#808B86;">3</div>
+                    <div style="width:28px;height:28px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;">TB</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:13px;font-weight:600;">Tharushi Bandara</div>
+                      <div style="height:4px;background:#F0F2F1;border-radius:2px;margin-top:4px;"><div style="width:68%;height:100%;background:#0B6B4F;border-radius:2px;"></div></div>
+                    </div>
+                    <div style="text-align:right;font-size:12px;color:#4A5450;">
+                      <div class="num" style="font-weight:600;">22</div>
+                      <div class="num" style="color:#808B86;">LKR 128M</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:24px;text-align:center;font-size:12px;color:#808B86;">4</div>
+                    <div style="width:28px;height:28px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;">RF</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:13px;font-weight:600;">Rizwan Farook</div>
+                      <div style="height:4px;background:#F0F2F1;border-radius:2px;margin-top:4px;"><div style="width:54%;height:100%;background:#0B6B4F;border-radius:2px;"></div></div>
+                    </div>
+                    <div style="text-align:right;font-size:12px;color:#4A5450;">
+                      <div class="num" style="font-weight:600;">17</div>
+                      <div class="num" style="color:#808B86;">LKR 94M</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- listings + activity -->
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Newly listed properties</div>
+                <div style="display:flex;gap:16px;overflow-x:auto;">
+                  <div style="min-width:220px;">
+                    <div style="height:130px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;position:relative;">
+                      <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo: house exterior</span>
+                      <span style="position:absolute;top:8px;left:8px;background:#E7F3EC;color:#157347;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Available</span>
+                    </div>
+                    <div style="font-size:14px;font-weight:600;margin-top:8px;">3BR House, Nugegoda</div>
+                    <div style="font-size:12px;color:#808B86;">Nugegoda</div>
+                    <div class="num" style="font-size:15px;font-weight:600;margin-top:4px;">LKR 42.5M</div>
+                  </div>
+                  <div style="min-width:220px;">
+                    <div style="height:130px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;position:relative;">
+                      <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo: land plot</span>
+                      <span style="position:absolute;top:8px;left:8px;background:#E7F3EC;color:#157347;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Available</span>
+                    </div>
+                    <div style="font-size:14px;font-weight:600;margin-top:8px;">Land, 12 perches</div>
+                    <div style="font-size:12px;color:#808B86;">Malabe</div>
+                    <div class="num" style="font-size:15px;font-weight:600;margin-top:4px;">LKR 27.6M</div>
+                  </div>
+                  <div style="min-width:220px;">
+                    <div style="height:130px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;position:relative;">
+                      <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo: apartment interior</span>
+                      <span style="position:absolute;top:8px;left:8px;background:#FDF3E2;color:#B4780D;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Reserved</span>
+                    </div>
+                    <div style="font-size:14px;font-weight:600;margin-top:8px;">2BR Apartment</div>
+                    <div style="font-size:12px;color:#808B86;">Battaramulla</div>
+                    <div class="num" style="font-size:15px;font-weight:600;margin-top:4px;">LKR 34.2M</div>
+                  </div>
+                  <div style="min-width:220px;">
+                    <div style="height:130px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;position:relative;">
+                      <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo: shopfront</span>
+                      <span style="position:absolute;top:8px;left:8px;background:#E7F3EC;color:#157347;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Available</span>
+                    </div>
+                    <div style="font-size:14px;font-weight:600;margin-top:8px;">Commercial Unit</div>
+                    <div style="font-size:12px;color:#808B86;">Colombo 03</div>
+                    <div class="num" style="font-size:15px;font-weight:600;margin-top:4px;">LKR 118M</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(14,21,18,0.04);">
+                <div style="font-size:15px;font-weight:600;margin-bottom:14px;">Activity</div>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                  <div style="display:flex;gap:10px;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#0B6B4F;margin-top:5px;flex-shrink:0;"></div>
+                    <div style="font-size:13px;color:#4A5450;"><strong style="color:#0E1512;">Ashan Jayasuriya</strong> published a property listing<div style="font-size:11px;color:#808B86;margin-top:2px;">4 min ago</div></div>
+                  </div>
+                  <div style="display:flex;gap:10px;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#1D6FA5;margin-top:5px;flex-shrink:0;"></div>
+                    <div style="font-size:13px;color:#4A5450;"><strong style="color:#0E1512;">Dilani Fernando</strong> confirmed a booking<div style="font-size:11px;color:#808B86;margin-top:2px;">22 min ago</div></div>
+                  </div>
+                  <div style="display:flex;gap:10px;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#C2703F;margin-top:5px;flex-shrink:0;"></div>
+                    <div style="font-size:13px;color:#4A5450;">CSV import completed — 312 properties added<div style="font-size:11px;color:#808B86;margin-top:2px;">1 hr ago</div></div>
+                  </div>
+                  <div style="display:flex;gap:10px;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#1D6FA5;margin-top:5px;flex-shrink:0;"></div>
+                    <div style="font-size:13px;color:#4A5450;">Facebook post published for <strong style="color:#0E1512;">4BR House, Kandy</strong><div style="font-size:11px;color:#808B86;margin-top:2px;">3 hrs ago</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== REPORTS ===== -->
+        <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:12px;color:#808B86;margin-bottom:6px;">Admin / Insights / Reports</div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 20px;">Reports</h1>
+
+            <!-- report type segmented -->
+            <div style="display:inline-flex;gap:4px;background:#F0F2F1;border-radius:8px;padding:3px;margin-bottom:20px;">
+              <div onClick="{{ setPropertyStatus }}" style="{{ segPropertyStatusStyle }}">Property Status</div>
+              <div onClick="{{ setSalesSummary }}" style="{{ segSalesSummaryStyle }}">Sales Summary</div>
+              <div onClick="{{ setAgentPerformance }}" style="{{ segAgentPerformanceStyle }}">Agent Performance</div>
+              <div onClick="{{ setBookingReport }}" style="{{ segBookingReportStyle }}">Booking Report</div>
+              <div onClick="{{ setInventoryAgeing }}" style="{{ segInventoryAgeingStyle }}">Inventory Ageing</div>
+            </div>
+
+            <!-- filter bar -->
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">Last 12 months<span style="color:#808B86;">▾</span></div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">All agents<span style="color:#808B86;">▾</span></div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">All property types<span style="color:#808B86;">▾</span></div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">All locations<span style="color:#808B86;">▾</span></div>
+              <div style="flex:1;"></div>
+              <div style="height:36px;border-radius:8px;border:1px solid #E3E7E4;background:#FFFFFF;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;color:#4A5450;cursor:pointer;">PDF</div>
+              <div style="height:36px;border-radius:8px;border:1px solid #E3E7E4;background:#FFFFFF;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;color:#4A5450;cursor:pointer;">Excel</div>
+              <div style="height:36px;border-radius:8px;border:1px solid #E3E7E4;background:#FFFFFF;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;color:#4A5450;cursor:pointer;">CSV</div>
+            </div>
+
+            <!-- Property Status report -->
+            <sc-if value="{{ rt.isPropertyStatus }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px;">
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Total Listed</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">348</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Available</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;color:#157347;">210</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Reserved</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;color:#B4780D;">58</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Sold</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;color:#4A5450;">80</div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;margin-bottom:20px;">
+                  <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Status by property type</div>
+                  <div style="display:flex;flex-direction:column;gap:16px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>Land</span><span class="num" style="color:#808B86;">142</span></div>
+                      <div style="display:flex;height:10px;border-radius:4px;overflow:hidden;background:#F0F2F1;">
+                        <div style="width:65%;background:#157347;"></div><div style="width:15%;background:#B4780D;"></div><div style="width:20%;background:#CBD2CD;"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>House</span><span class="num" style="color:#808B86;">96</span></div>
+                      <div style="display:flex;height:10px;border-radius:4px;overflow:hidden;background:#F0F2F1;">
+                        <div style="width:55%;background:#157347;"></div><div style="width:20%;background:#B4780D;"></div><div style="width:25%;background:#CBD2CD;"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>Apartment</span><span class="num" style="color:#808B86;">74</span></div>
+                      <div style="display:flex;height:10px;border-radius:4px;overflow:hidden;background:#F0F2F1;">
+                        <div style="width:58%;background:#157347;"></div><div style="width:16%;background:#B4780D;"></div><div style="width:26%;background:#CBD2CD;"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>Commercial</span><span class="num" style="color:#808B86;">36</span></div>
+                      <div style="display:flex;height:10px;border-radius:4px;overflow:hidden;background:#F0F2F1;">
+                        <div style="width:48%;background:#157347;"></div><div style="width:12%;background:#B4780D;"></div><div style="width:40%;background:#CBD2CD;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                  <div style="font-size:15px;font-weight:600;margin-bottom:12px;">By location</div>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead><tr style="text-align:left;color:#808B86;"><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Location</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Available</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Reserved</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Sold</th></tr></thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Colombo 03</td><td class="num" style="padding:10px 4px;text-align:right;">28</td><td class="num" style="padding:10px 4px;text-align:right;">6</td><td class="num" style="padding:10px 4px;text-align:right;">14</td></tr>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Nugegoda</td><td class="num" style="padding:10px 4px;text-align:right;">34</td><td class="num" style="padding:10px 4px;text-align:right;">9</td><td class="num" style="padding:10px 4px;text-align:right;">11</td></tr>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Malabe</td><td class="num" style="padding:10px 4px;text-align:right;">41</td><td class="num" style="padding:10px 4px;text-align:right;">12</td><td class="num" style="padding:10px 4px;text-align:right;">9</td></tr>
+                      <tr><td style="padding:10px 4px;">Kandy</td><td class="num" style="padding:10px 4px;text-align:right;">22</td><td class="num" style="padding:10px 4px;text-align:right;">7</td><td class="num" style="padding:10px 4px;text-align:right;">18</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- Sales Summary report -->
+            <sc-if value="{{ rt.isSalesSummary }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px;">
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Total Revenue</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">LKR 842.5M</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Avg Deal Size</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">LKR 46.8M</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Deals Closed</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">18</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">YoY Growth</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;color:#157347;">▲ 12.6%</div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;margin-bottom:20px;">
+                  <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Monthly revenue</div>
+                  <svg width="100%" height="160" viewBox="0 0 900 160" preserveAspectRatio="none">
+                    <polyline points="0,120 75,110 150,115 225,90 300,95 375,70 450,75 525,50 600,55 675,30 750,35 825,10" fill="none" stroke="#0B6B4F" stroke-width="2.5"/>
+                  </svg>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                  <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Monthly breakdown</div>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead><tr style="text-align:left;color:#808B86;"><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Month</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Deals</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Revenue</th></tr></thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">June 2026</td><td class="num" style="padding:10px 4px;text-align:right;">5</td><td class="num" style="padding:10px 4px;text-align:right;">LKR 214.0M</td></tr>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">July 2026</td><td class="num" style="padding:10px 4px;text-align:right;">6</td><td class="num" style="padding:10px 4px;text-align:right;">LKR 268.4M</td></tr>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">August 2026</td><td class="num" style="padding:10px 4px;text-align:right;">7</td><td class="num" style="padding:10px 4px;text-align:right;">LKR 360.1M</td></tr>
+                      <tr><td style="padding:10px 4px;font-weight:600;">Total</td><td class="num" style="padding:10px 4px;text-align:right;font-weight:600;">18</td><td class="num" style="padding:10px 4px;text-align:right;font-weight:600;">LKR 842.5M</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- Agent Performance report -->
+            <sc-if value="{{ rt.isAgentPerformance }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Ranked by value closed</div>
+                <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
+                  <div style="display:flex;align-items:center;gap:12px;"><div style="width:110px;font-size:13px;">Ashan Jayasuriya</div><div style="flex:1;height:14px;background:#F0F2F1;border-radius:4px;"><div style="width:92%;height:100%;background:#0B6B4F;border-radius:4px;"></div></div><div class="num" style="width:90px;text-align:right;font-size:13px;">LKR 186M</div></div>
+                  <div style="display:flex;align-items:center;gap:12px;"><div style="width:110px;font-size:13px;">Dilani Fernando</div><div style="flex:1;height:14px;background:#F0F2F1;border-radius:4px;"><div style="width:80%;height:100%;background:#0B6B4F;border-radius:4px;"></div></div><div class="num" style="width:90px;text-align:right;font-size:13px;">LKR 161M</div></div>
+                  <div style="display:flex;align-items:center;gap:12px;"><div style="width:110px;font-size:13px;">Tharushi Bandara</div><div style="flex:1;height:14px;background:#F0F2F1;border-radius:4px;"><div style="width:68%;height:100%;background:#0B6B4F;border-radius:4px;"></div></div><div class="num" style="width:90px;text-align:right;font-size:13px;">LKR 128M</div></div>
+                  <div style="display:flex;align-items:center;gap:12px;"><div style="width:110px;font-size:13px;">Rizwan Farook</div><div style="flex:1;height:14px;background:#F0F2F1;border-radius:4px;"><div style="width:54%;height:100%;background:#0B6B4F;border-radius:4px;"></div></div><div class="num" style="width:90px;text-align:right;font-size:13px;">LKR 94M</div></div>
+                  <div style="display:flex;align-items:center;gap:12px;"><div style="width:110px;font-size:13px;">Nuwan Perera</div><div style="flex:1;height:14px;background:#F0F2F1;border-radius:4px;"><div style="width:41%;height:100%;background:#0B6B4F;border-radius:4px;"></div></div><div class="num" style="width:90px;text-align:right;font-size:13px;">LKR 71M</div></div>
+                </div>
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                  <thead><tr style="text-align:left;color:#808B86;"><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Agent</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Bookings</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Viewings</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Closings</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Conversion</th></tr></thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Ashan Jayasuriya</td><td class="num" style="padding:10px 4px;text-align:right;">54</td><td class="num" style="padding:10px 4px;text-align:right;">48</td><td class="num" style="padding:10px 4px;text-align:right;">31</td><td class="num" style="padding:10px 4px;text-align:right;">57%</td></tr>
+                    <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Dilani Fernando</td><td class="num" style="padding:10px 4px;text-align:right;">49</td><td class="num" style="padding:10px 4px;text-align:right;">42</td><td class="num" style="padding:10px 4px;text-align:right;">27</td><td class="num" style="padding:10px 4px;text-align:right;">55%</td></tr>
+                    <tr><td style="padding:10px 4px;">Tharushi Bandara</td><td class="num" style="padding:10px 4px;text-align:right;">38</td><td class="num" style="padding:10px 4px;text-align:right;">33</td><td class="num" style="padding:10px 4px;text-align:right;">22</td><td class="num" style="padding:10px 4px;text-align:right;">58%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </sc-if>
+
+            <!-- Booking Report -->
+            <sc-if value="{{ rt.isBookingReport }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Bookings by weekday × hour</div>
+                <div style="display:grid;grid-template-columns:60px repeat(7,1fr);gap:4px;font-size:11px;color:#808B86;margin-bottom:20px;">
+                  <div></div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+                  <div>9am</div><div style="height:22px;background:#E8F2EE;border-radius:4px;"></div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div><div style="height:22px;background:#E8F2EE;border-radius:4px;"></div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#F0F2F1;border-radius:4px;"></div>
+                  <div>12pm</div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#095641;border-radius:4px;"></div><div style="height:22px;background:#E8F2EE;border-radius:4px;"></div>
+                  <div>3pm</div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div><div style="height:22px;background:#E8F2EE;border-radius:4px;"></div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#095641;border-radius:4px;"></div><div style="height:22px;background:#095641;border-radius:4px;"></div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div>
+                  <div>6pm</div><div style="height:22px;background:#F0F2F1;border-radius:4px;"></div><div style="height:22px;background:#E8F2EE;border-radius:4px;"></div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div><div style="height:22px;background:#E8F2EE;border-radius:4px;"></div><div style="height:22px;background:#C8E4D9;border-radius:4px;"></div><div style="height:22px;background:#0B6B4F;border-radius:4px;"></div><div style="height:22px;background:#F0F2F1;border-radius:4px;"></div>
+                </div>
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                  <thead><tr style="text-align:left;color:#808B86;"><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Channel</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Bookings</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Completed</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">No-show</th></tr></thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Mobile App</td><td class="num" style="padding:10px 4px;text-align:right;">72</td><td class="num" style="padding:10px 4px;text-align:right;">61</td><td class="num" style="padding:10px 4px;text-align:right;">6</td></tr>
+                    <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Portal</td><td class="num" style="padding:10px 4px;text-align:right;">38</td><td class="num" style="padding:10px 4px;text-align:right;">33</td><td class="num" style="padding:10px 4px;text-align:right;">2</td></tr>
+                    <tr><td style="padding:10px 4px;">Phone</td><td class="num" style="padding:10px 4px;text-align:right;">16</td><td class="num" style="padding:10px 4px;text-align:right;">14</td><td class="num" style="padding:10px 4px;text-align:right;">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </sc-if>
+
+            <!-- Inventory Ageing -->
+            <sc-if value="{{ rt.isInventoryAgeing }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px;">
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Avg Days on Market</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">64</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Listings &gt; 180 days</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;color:#B42318;">22</div>
+                  </div>
+                  <div style="min-width:0;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#808B86;margin-bottom:8px;">Sold within 30 days</div>
+                    <div class="num" style="font-size:28px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;color:#157347;">38%</div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;margin-bottom:20px;">
+                  <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Days-on-market distribution</div>
+                  <div style="display:flex;align-items:flex-end;gap:16px;height:140px;">
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:90%;background:#0B6B4F;border-radius:4px 4px 0 0;"></div><span style="font-size:11px;color:#808B86;">0-30</span></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:70%;background:#0B6B4F;border-radius:4px 4px 0 0;"></div><span style="font-size:11px;color:#808B86;">31-60</span></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:48%;background:#0B6B4F;border-radius:4px 4px 0 0;"></div><span style="font-size:11px;color:#808B86;">61-90</span></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:30%;background:#B4780D;border-radius:4px 4px 0 0;"></div><span style="font-size:11px;color:#808B86;">91-180</span></div>
+                    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:16%;background:#B42318;border-radius:4px 4px 0 0;"></div><span style="font-size:11px;color:#808B86;">&gt;180</span></div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                  <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Longest-listed properties</div>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead><tr style="text-align:left;color:#808B86;"><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Property</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Location</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Days listed</th></tr></thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Land, 20 perches</td><td style="padding:10px 4px;color:#4A5450;">Kurunegala</td><td class="num" style="padding:10px 4px;text-align:right;color:#B42318;">312</td></tr>
+                      <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Commercial Unit</td><td style="padding:10px 4px;color:#4A5450;">Negombo</td><td class="num" style="padding:10px 4px;text-align:right;color:#B42318;">248</td></tr>
+                      <tr><td style="padding:10px 4px;">4BR House</td><td style="padding:10px 4px;color:#4A5450;">Galle</td><td class="num" style="padding:10px 4px;text-align:right;color:#B42318;">201</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ===== PROPERTIES ===== -->
+        <sc-if value="{{ isProperties }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:12px;color:#808B86;margin-bottom:6px;">Admin / Inventory / Properties</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+              <div>
+                <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0;">Properties</h1>
+                <div style="font-size:13px;color:#808B86;margin-top:2px;">348 properties</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="display:inline-flex;gap:4px;background:#F0F2F1;border-radius:8px;padding:3px;">
+                  <div onClick="{{ setTableView }}" style="{{ tableViewStyle }}">Table</div>
+                  <div onClick="{{ setGridView }}" style="{{ gridViewStyle }}">Grid</div>
+                  <div style="padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;color:#808B86;cursor:default;">Map</div>
+                </div>
+                <div style="height:36px;border-radius:8px;border:1px solid #E3E7E4;background:#FFFFFF;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;color:#4A5450;cursor:pointer;">Export</div>
+                <div style="height:36px;border-radius:8px;border:1px solid #E3E7E4;background:#FFFFFF;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;color:#4A5450;cursor:pointer;">Import CSV</div>
+                <div style="height:36px;border-radius:8px;background:#0B6B4F;color:#FFFFFF;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;">+ Add Property</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <div style="flex:1;min-width:220px;height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#808B86;">Search by title or reference…</div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">Type<span style="color:#808B86;">▾</span></div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">Status<span style="color:#808B86;">▾</span></div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">City / District<span style="color:#808B86;">▾</span></div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">Price range<span style="color:#808B86;">▾</span></div>
+              <div style="height:36px;border-radius:8px;background:#FFFFFF;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4A5450;gap:6px;">Agent<span style="color:#808B86;">▾</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:20px;">
+              <div style="height:28px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;gap:6px;">Status: Available <span style="cursor:pointer;">×</span></div>
+              <div style="height:28px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;gap:6px;">Colombo 03 <span style="cursor:pointer;">×</span></div>
+              <div style="font-size:12px;color:#808B86;text-decoration:underline;cursor:pointer;">Clear all</div>
+            </div>
+
+            <sc-if value="{{ propertiesTable }}" hint-placeholder-val="{{ true }}">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;overflow:hidden;margin-bottom:16px;">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                  <thead>
+                    <tr style="background:#F0F2F1;text-align:left;color:#808B86;">
+                      <th style="padding:10px 12px;width:36px;"><div style="width:16px;height:16px;border:1.5px solid #CBD2CD;border-radius:4px;"></div></th>
+                      <th style="padding:10px 12px;font-weight:500;">Property</th>
+                      <th style="padding:10px 12px;font-weight:500;">Type</th>
+                      <th style="padding:10px 12px;font-weight:500;">Location</th>
+                      <th style="padding:10px 12px;font-weight:500;">Size</th>
+                      <th style="padding:10px 12px;font-weight:500;text-align:right;">Price</th>
+                      <th style="padding:10px 12px;font-weight:500;">Status</th>
+                      <th style="padding:10px 12px;font-weight:500;">Agent</th>
+                      <th style="padding:10px 12px;font-weight:500;">Listed</th>
+                      <th style="padding:10px 12px;width:32px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-top:1px solid #E3E7E4;">
+                      <td style="padding:10px 12px;"><div style="width:16px;height:16px;border:1.5px solid #CBD2CD;border-radius:4px;"></div></td>
+                      <td style="padding:10px 12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <div style="width:48px;height:36px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);flex-shrink:0;"></div>
+                          <div><div style="font-weight:600;">3BR House, Nugegoda</div><div style="font-size:11px;color:#808B86;">REF-2201</div></div>
+                        </div>
+                      </td>
+                      <td style="padding:10px 12px;color:#4A5450;">House</td>
+                      <td style="padding:10px 12px;color:#4A5450;">Nugegoda</td>
+                      <td class="num" style="padding:10px 12px;color:#4A5450;">1,850 sq.ft</td>
+                      <td class="num" style="padding:10px 12px;text-align:right;font-weight:600;">LKR 42,500,000</td>
+                      <td style="padding:10px 12px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Available</span></td>
+                      <td style="padding:10px 12px;"><div style="width:26px;height:26px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">AJ</div></td>
+                      <td style="padding:10px 12px;color:#808B86;">12 Aug 2026</td>
+                      <td style="padding:10px 12px;color:#808B86;cursor:pointer;">⋯</td>
+                    </tr>
+                    <tr style="border-top:1px solid #E3E7E4;">
+                      <td style="padding:10px 12px;"><div style="width:16px;height:16px;border:1.5px solid #CBD2CD;border-radius:4px;"></div></td>
+                      <td style="padding:10px 12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <div style="width:48px;height:36px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);flex-shrink:0;"></div>
+                          <div><div style="font-weight:600;">Land, 12 perches</div><div style="font-size:11px;color:#808B86;">REF-2198</div></div>
+                        </div>
+                      </td>
+                      <td style="padding:10px 12px;color:#4A5450;">Land</td>
+                      <td style="padding:10px 12px;color:#4A5450;">Malabe</td>
+                      <td class="num" style="padding:10px 12px;color:#4A5450;">12 perches</td>
+                      <td class="num" style="padding:10px 12px;text-align:right;font-weight:600;">LKR 27,600,000</td>
+                      <td style="padding:10px 12px;"><span style="background:#FDF3E2;color:#B4780D;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Reserved</span></td>
+                      <td style="padding:10px 12px;"><div style="width:26px;height:26px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">DF</div></td>
+                      <td style="padding:10px 12px;color:#808B86;">03 Aug 2026</td>
+                      <td style="padding:10px 12px;color:#808B86;cursor:pointer;">⋯</td>
+                    </tr>
+                    <tr style="border-top:1px solid #E3E7E4;">
+                      <td style="padding:10px 12px;"><div style="width:16px;height:16px;border:1.5px solid #CBD2CD;border-radius:4px;"></div></td>
+                      <td style="padding:10px 12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <div style="width:48px;height:36px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);flex-shrink:0;"></div>
+                          <div><div style="font-weight:600;">2BR Apartment</div><div style="font-size:11px;color:#808B86;">REF-2185</div></div>
+                        </div>
+                      </td>
+                      <td style="padding:10px 12px;color:#4A5450;">Apartment</td>
+                      <td style="padding:10px 12px;color:#4A5450;">Battaramulla</td>
+                      <td class="num" style="padding:10px 12px;color:#4A5450;">980 sq.ft</td>
+                      <td class="num" style="padding:10px 12px;text-align:right;font-weight:600;">LKR 34,200,000</td>
+                      <td style="padding:10px 12px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Available</span></td>
+                      <td style="padding:10px 12px;"><div style="width:26px;height:26px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">TB</div></td>
+                      <td style="padding:10px 12px;color:#808B86;">28 Jul 2026</td>
+                      <td style="padding:10px 12px;color:#808B86;cursor:pointer;">⋯</td>
+                    </tr>
+                    <tr style="border-top:1px solid #E3E7E4;">
+                      <td style="padding:10px 12px;"><div style="width:16px;height:16px;border:1.5px solid #CBD2CD;border-radius:4px;"></div></td>
+                      <td style="padding:10px 12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <div style="width:48px;height:36px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);flex-shrink:0;"></div>
+                          <div><div style="font-weight:600;">Commercial Unit</div><div style="font-size:11px;color:#808B86;">REF-2160</div></div>
+                        </div>
+                      </td>
+                      <td style="padding:10px 12px;color:#4A5450;">Commercial</td>
+                      <td style="padding:10px 12px;color:#4A5450;">Colombo 03</td>
+                      <td class="num" style="padding:10px 12px;color:#4A5450;">3,200 sq.ft</td>
+                      <td class="num" style="padding:10px 12px;text-align:right;font-weight:600;">LKR 118,000,000</td>
+                      <td style="padding:10px 12px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Available</span></td>
+                      <td style="padding:10px 12px;"><div style="width:26px;height:26px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">RF</div></td>
+                      <td style="padding:10px 12px;color:#808B86;">15 Jul 2026</td>
+                      <td style="padding:10px 12px;color:#808B86;cursor:pointer;">⋯</td>
+                    </tr>
+                    <tr style="border-top:1px solid #E3E7E4;">
+                      <td style="padding:10px 12px;"><div style="width:16px;height:16px;border:1.5px solid #CBD2CD;border-radius:4px;"></div></td>
+                      <td style="padding:10px 12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <div style="width:48px;height:36px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);flex-shrink:0;"></div>
+                          <div><div style="font-weight:600;">4BR House, Kandy</div><div style="font-size:11px;color:#808B86;">REF-2144</div></div>
+                        </div>
+                      </td>
+                      <td style="padding:10px 12px;color:#4A5450;">House</td>
+                      <td style="padding:10px 12px;color:#4A5450;">Kandy</td>
+                      <td class="num" style="padding:10px 12px;color:#4A5450;">2,600 sq.ft</td>
+                      <td class="num" style="padding:10px 12px;text-align:right;font-weight:600;">LKR 68,000,000</td>
+                      <td style="padding:10px 12px;"><span style="background:#F0F2F1;color:#808B86;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Sold</span></td>
+                      <td style="padding:10px 12px;"><div style="width:26px;height:26px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">NP</div></td>
+                      <td style="padding:10px 12px;color:#808B86;">02 Jul 2026</td>
+                      <td style="padding:10px 12px;color:#808B86;cursor:pointer;">⋯</td>
+                    </tr>
+                    <tr style="border-top:1px solid #E3E7E4;">
+                      <td style="padding:10px 12px;"><div style="width:16px;height:16px;border:1.5px solid #CBD2CD;border-radius:4px;"></div></td>
+                      <td style="padding:10px 12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <div style="width:48px;height:36px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);flex-shrink:0;"></div>
+                          <div><div style="font-weight:600;">Land, 8 perches</div><div style="font-size:11px;color:#808B86;">REF-2131</div></div>
+                        </div>
+                      </td>
+                      <td style="padding:10px 12px;color:#4A5450;">Land</td>
+                      <td style="padding:10px 12px;color:#4A5450;">Ja-Ela</td>
+                      <td class="num" style="padding:10px 12px;color:#4A5450;">8 perches</td>
+                      <td class="num" style="padding:10px 12px;text-align:right;font-weight:600;">LKR 14,400,000</td>
+                      <td style="padding:10px 12px;"><span style="background:#F0F2F1;color:#808B86;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px dashed #CBD2CD;">Draft</span></td>
+                      <td style="padding:10px 12px;"><div style="width:26px;height:26px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">AJ</div></td>
+                      <td style="padding:10px 12px;color:#808B86;">30 Jun 2026</td>
+                      <td style="padding:10px 12px;color:#808B86;cursor:pointer;">⋯</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ propertiesGrid }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;">
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;overflow:hidden;">
+                  <div style="height:130px;position:relative;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;">
+                    <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo</span>
+                    <span style="position:absolute;top:8px;left:8px;background:#E7F3EC;color:#157347;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Available</span>
+                  </div>
+                  <div style="padding:14px;">
+                    <div style="font-size:14px;font-weight:600;">3BR House, Nugegoda</div>
+                    <div style="font-size:12px;color:#808B86;margin:2px 0 6px;">Nugegoda</div>
+                    <div class="num" style="font-size:16px;font-weight:600;">LKR 42.5M</div>
+                    <div style="font-size:12px;color:#808B86;margin-top:4px;">3 bed · 2 bath · 1,850 sq.ft</div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;overflow:hidden;">
+                  <div style="height:130px;position:relative;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;">
+                    <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo</span>
+                    <span style="position:absolute;top:8px;left:8px;background:#FDF3E2;color:#B4780D;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Reserved</span>
+                  </div>
+                  <div style="padding:14px;">
+                    <div style="font-size:14px;font-weight:600;">Land, 12 perches</div>
+                    <div style="font-size:12px;color:#808B86;margin:2px 0 6px;">Malabe</div>
+                    <div class="num" style="font-size:16px;font-weight:600;">LKR 27.6M</div>
+                    <div style="font-size:12px;color:#808B86;margin-top:4px;">12 perches</div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;overflow:hidden;">
+                  <div style="height:130px;position:relative;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;">
+                    <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo</span>
+                    <span style="position:absolute;top:8px;left:8px;background:#E7F3EC;color:#157347;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Available</span>
+                  </div>
+                  <div style="padding:14px;">
+                    <div style="font-size:14px;font-weight:600;">2BR Apartment</div>
+                    <div style="font-size:12px;color:#808B86;margin:2px 0 6px;">Battaramulla</div>
+                    <div class="num" style="font-size:16px;font-weight:600;">LKR 34.2M</div>
+                    <div style="font-size:12px;color:#808B86;margin-top:4px;">2 bed · 2 bath · 980 sq.ft</div>
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;overflow:hidden;">
+                  <div style="height:130px;position:relative;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;">
+                    <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo</span>
+                    <span style="position:absolute;top:8px;left:8px;background:#E7F3EC;color:#157347;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;">Available</span>
+                  </div>
+                  <div style="padding:14px;">
+                    <div style="font-size:14px;font-weight:600;">Commercial Unit</div>
+                    <div style="font-size:12px;color:#808B86;margin:2px 0 6px;">Colombo 03</div>
+                    <div class="num" style="font-size:16px;font-weight:600;">LKR 118M</div>
+                    <div style="font-size:12px;color:#808B86;margin-top:4px;">3,200 sq.ft</div>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#808B86;">
+              <div>Showing 1–6 of 348</div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div>Rows per page: 20 ▾</div>
+                <div style="display:flex;gap:4px;">
+                  <div style="width:28px;height:28px;border-radius:6px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;">‹</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:#0B6B4F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;">1</div>
+                  <div style="width:28px;height:28px;border-radius:6px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;">2</div>
+                  <div style="width:28px;height:28px;border-radius:6px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;">3</div>
+                  <div style="width:28px;height:28px;border-radius:6px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;">›</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== BOOKINGS ===== -->
+        <sc-if value="{{ isBookings }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:12px;color:#808B86;margin-bottom:6px;">Admin / Sales / Bookings</div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 20px;">Bookings</h1>
+
+            <div style="display:flex;gap:4px;border-bottom:1px solid #E3E7E4;margin-bottom:20px;">
+              <div onClick="{{ setTabAll }}" style="{{ tabAllStyle }}">All <span style="color:#808B86;">128</span></div>
+              <div onClick="{{ setTabPending }}" style="{{ tabPendingStyle }}">Pending <span style="color:#808B86;">14</span></div>
+              <div onClick="{{ setTabConfirmed }}" style="{{ tabConfirmedStyle }}">Confirmed <span style="color:#808B86;">98</span></div>
+              <div onClick="{{ setTabCompleted }}" style="{{ tabCompletedStyle }}">Completed <span style="color:#808B86;">10</span></div>
+              <div onClick="{{ setTabCancelled }}" style="{{ tabCancelledStyle }}">Cancelled <span style="color:#808B86;">4</span></div>
+              <div onClick="{{ setTabNoshow }}" style="{{ tabNoshowStyle }}">No-show <span style="color:#808B86;">2</span></div>
+            </div>
+
+            <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;overflow:hidden;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead>
+                  <tr style="background:#F0F2F1;text-align:left;color:#808B86;">
+                    <th style="padding:10px 12px;font-weight:500;">Customer</th>
+                    <th style="padding:10px 12px;font-weight:500;">Property</th>
+                    <th style="padding:10px 12px;font-weight:500;">Date &amp; slot</th>
+                    <th style="padding:10px 12px;font-weight:500;">Agent</th>
+                    <th style="padding:10px 12px;font-weight:500;">Channel</th>
+                    <th style="padding:10px 12px;font-weight:500;">Status</th>
+                    <th style="padding:10px 12px;font-weight:500;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-top:1px solid #E3E7E4;">
+                    <td style="padding:10px 12px;font-weight:600;">Dilani Fernando</td>
+                    <td style="padding:10px 12px;color:#4A5450;">3BR House, Nugegoda</td>
+                    <td class="num" style="padding:10px 12px;color:#4A5450;">05 Sep, 10:00–10:30</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Ashan J.</td>
+                    <td style="padding:10px 12px;color:#4A5450;">App</td>
+                    <td style="padding:10px 12px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Confirmed</span></td>
+                    <td style="padding:10px 12px;"><div style="display:flex;gap:6px;"><span style="font-size:12px;color:#0B6B4F;font-weight:600;cursor:pointer;">Reschedule</span><span style="font-size:12px;color:#B42318;font-weight:600;cursor:pointer;">Cancel</span></div></td>
+                  </tr>
+                  <tr style="border-top:1px solid #E3E7E4;">
+                    <td style="padding:10px 12px;font-weight:600;">Ashan Jayasuriya</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Land, 12p, Malabe</td>
+                    <td class="num" style="padding:10px 12px;color:#4A5450;">05 Sep, 14:00–14:30</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Dilani F.</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Portal</td>
+                    <td style="padding:10px 12px;"><span style="background:#FDF3E2;color:#B4780D;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Pending</span></td>
+                    <td style="padding:10px 12px;"><div style="display:flex;gap:6px;"><span style="font-size:12px;color:#0B6B4F;font-weight:600;cursor:pointer;">Confirm</span><span style="font-size:12px;color:#B42318;font-weight:600;cursor:pointer;">Cancel</span></div></td>
+                  </tr>
+                  <tr style="border-top:1px solid #E3E7E4;">
+                    <td style="padding:10px 12px;font-weight:600;">Tharushi Bandara</td>
+                    <td style="padding:10px 12px;color:#4A5450;">2BR Apartment, Battaramulla</td>
+                    <td class="num" style="padding:10px 12px;color:#4A5450;">06 Sep, 09:30–10:00</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Tharushi B.</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Phone</td>
+                    <td style="padding:10px 12px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Confirmed</span></td>
+                    <td style="padding:10px 12px;"><div style="display:flex;gap:6px;"><span style="font-size:12px;color:#0B6B4F;font-weight:600;cursor:pointer;">Reschedule</span><span style="font-size:12px;color:#B42318;font-weight:600;cursor:pointer;">Cancel</span></div></td>
+                  </tr>
+                  <tr style="border-top:1px solid #E3E7E4;">
+                    <td style="padding:10px 12px;font-weight:600;">Rizwan Farook</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Commercial Unit, Colombo 03</td>
+                    <td class="num" style="padding:10px 12px;color:#4A5450;">28 Aug, 11:00–11:30</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Rizwan F.</td>
+                    <td style="padding:10px 12px;color:#4A5450;">App</td>
+                    <td style="padding:10px 12px;"><span style="background:#FDECEA;color:#B42318;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Cancelled</span></td>
+                    <td style="padding:10px 12px;color:#808B86;">—</td>
+                  </tr>
+                  <tr style="border-top:1px solid #E3E7E4;">
+                    <td style="padding:10px 12px;font-weight:600;">Nuwan Perera</td>
+                    <td style="padding:10px 12px;color:#4A5450;">4BR House, Kandy</td>
+                    <td class="num" style="padding:10px 12px;color:#4A5450;">20 Aug, 15:00–15:30</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Nuwan P.</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Portal</td>
+                    <td style="padding:10px 12px;"><span style="background:#F0F2F1;color:#808B86;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Completed</span></td>
+                    <td style="padding:10px 12px;color:#808B86;">—</td>
+                  </tr>
+                  <tr style="border-top:1px solid #E3E7E4;">
+                    <td style="padding:10px 12px;font-weight:600;">Dilani Fernando</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Land, 8p, Ja-Ela</td>
+                    <td class="num" style="padding:10px 12px;color:#4A5450;">18 Aug, 09:00–09:30</td>
+                    <td style="padding:10px 12px;color:#4A5450;">Ashan J.</td>
+                    <td style="padding:10px 12px;color:#4A5450;">App</td>
+                    <td style="padding:10px 12px;"><span style="background:#FDECEA;color:#B42318;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">No-show</span></td>
+                    <td style="padding:10px 12px;color:#808B86;">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== CALENDAR ===== -->
+        <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:12px;color:#808B86;margin-bottom:6px;">Admin / Sales / Calendar</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+              <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0;">Calendar</h1>
+              <div style="display:inline-flex;gap:4px;background:#F0F2F1;border-radius:8px;padding:3px;">
+                <div style="padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;background:#FFFFFF;color:#0B6B4F;box-shadow:0 1px 2px rgba(14,21,18,0.08);">Month</div>
+                <div style="padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;color:#808B86;cursor:default;">Week</div>
+                <div style="padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;color:#808B86;cursor:default;">Day</div>
+                <div style="padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;color:#808B86;cursor:default;">Agenda</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:220px 1fr;gap:16px;">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:16px;height:fit-content;">
+                <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Agents</div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A5450;margin-bottom:16px;">
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:999px;background:#0B6B4F;"></div>Ashan Jayasuriya</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:999px;background:#1D6FA5;"></div>Dilani Fernando</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:999px;background:#C2703F;"></div>Tharushi Bandara</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:999px;background:#B4780D;"></div>Rizwan Farook</div>
+                </div>
+                <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Booking status</div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4A5450;">
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:999px;background:#157347;"></div>Confirmed</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:999px;background:#B4780D;"></div>Pending</div>
+                </div>
+              </div>
+
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                  <div style="font-size:15px;font-weight:600;">September 2026</div>
+                  <div style="display:flex;gap:6px;">
+                    <div style="width:28px;height:28px;border-radius:6px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;">‹</div>
+                    <div style="width:28px;height:28px;border-radius:6px;border:1px solid #E3E7E4;display:flex;align-items:center;justify-content:center;">›</div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#E3E7E4;border:1px solid #E3E7E4;border-radius:8px;overflow:hidden;font-size:11px;font-weight:600;color:#808B86;text-transform:uppercase;">
+                  <div style="background:#F0F2F1;padding:6px;text-align:center;">Mon</div><div style="background:#F0F2F1;padding:6px;text-align:center;">Tue</div><div style="background:#F0F2F1;padding:6px;text-align:center;">Wed</div><div style="background:#F0F2F1;padding:6px;text-align:center;">Thu</div><div style="background:#F0F2F1;padding:6px;text-align:center;">Fri</div><div style="background:#F0F2F1;padding:6px;text-align:center;">Sat</div><div style="background:#F0F2F1;padding:6px;text-align:center;">Sun</div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:88px;gap:1px;background:#E3E7E4;border:1px solid #E3E7E4;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">
+                  <div style="background:#FFFFFF;padding:6px;color:#CBD2CD;font-size:12px;">31</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">1</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">2</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">
+                    3
+                    <div style="margin-top:4px;background:#E8F2EE;color:#0B6B4F;font-size:10px;font-weight:600;border-radius:4px;padding:2px 4px;">10:00 Viewing</div>
+                  </div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">4</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">5</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">6</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">7</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">8</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">9</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">10</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">
+                    11
+                    <div style="margin-top:4px;background:#E8F1F8;color:#1D6FA5;font-size:10px;font-weight:600;border-radius:4px;padding:2px 4px;">14:00 Viewing</div>
+                  </div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">12</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">13</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">14</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">
+                    15
+                    <div style="margin-top:4px;background:#FBEFE8;color:#C2703F;font-size:10px;font-weight:600;border-radius:4px;padding:2px 4px;">09:30 Viewing</div>
+                    <div style="margin-top:2px;background:#E8F2EE;color:#0B6B4F;font-size:10px;font-weight:600;border-radius:4px;padding:2px 4px;">15:00 Viewing</div>
+                  </div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">16</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">17</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">18</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">19</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">20</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">21</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">
+                    22
+                    <div style="margin-top:4px;background:#FDF3E2;color:#B4780D;font-size:10px;font-weight:600;border-radius:4px;padding:2px 4px;">11:00 Viewing</div>
+                  </div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">23</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">24</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">25</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">26</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">27</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">28</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">29</div>
+                  <div style="background:#FFFFFF;padding:6px;font-size:12px;color:#4A5450;">30</div>
+                  <div style="background:#FFFFFF;padding:6px;color:#CBD2CD;font-size:12px;">1</div>
+                  <div style="background:#FFFFFF;padding:6px;color:#CBD2CD;font-size:12px;">2</div>
+                  <div style="background:#FFFFFF;padding:6px;color:#CBD2CD;font-size:12px;">3</div>
+                  <div style="background:#FFFFFF;padding:6px;color:#CBD2CD;font-size:12px;">4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== FACEBOOK PUBLISHING ===== -->
+        <sc-if value="{{ isFacebook }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:12px;color:#808B86;margin-bottom:6px;">Admin / Marketing / Facebook Publishing</div>
+            <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 20px;">Facebook Publishing</h1>
+
+            <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+              <div style="width:44px;height:44px;border-radius:999px;background:#E8F2EE;flex-shrink:0;"></div>
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:600;">JAAN Estates</div>
+                <div style="font-size:12px;color:#808B86;">24,800 followers</div>
+              </div>
+              <span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Connected</span>
+              <div style="height:32px;border-radius:8px;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:600;color:#4A5450;cursor:pointer;">Disconnect</div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:20px;">
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                <div style="font-size:15px;font-weight:600;margin-bottom:14px;">Post composer</div>
+
+                <div style="font-size:12px;font-weight:600;color:#4A5450;margin-bottom:6px;">Property</div>
+                <div style="border:1px solid #E3E7E4;border-radius:8px;padding:10px;display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+                  <div style="width:44px;height:34px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);flex-shrink:0;"></div>
+                  <div style="flex:1;"><div style="font-size:13px;font-weight:600;">3BR House, Nugegoda</div><div class="num" style="font-size:12px;color:#808B86;">LKR 42,500,000</div></div>
+                  <div style="font-size:12px;color:#0B6B4F;font-weight:600;cursor:pointer;">Change</div>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <div style="font-size:12px;font-weight:600;color:#4A5450;">Caption</div>
+                  <div style="font-size:12px;color:#0B6B4F;font-weight:600;cursor:pointer;">Regenerate</div>
+                </div>
+                <div style="border:1px solid #E3E7E4;border-radius:8px;padding:12px;font-size:13px;color:#4A5450;min-height:88px;margin-bottom:6px;">
+                  Charming 3-bedroom house in Nugegoda, walking distance to schools and the town centre. 1,850 sq.ft on a quiet residential lane. LKR 42.5M — negotiable. Call 077 XXX XXXX to arrange a viewing.
+                </div>
+                <div style="font-size:11px;color:#808B86;text-align:right;margin-bottom:14px;">218 / 500</div>
+
+                <div style="font-size:12px;font-weight:600;color:#4A5450;margin-bottom:8px;">Hashtags</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+                  <span style="background:#F0F2F1;color:#4A5450;font-size:12px;border-radius:999px;padding:4px 10px;">#NugegodaHouses</span>
+                  <span style="background:#F0F2F1;color:#4A5450;font-size:12px;border-radius:999px;padding:4px 10px;">#SriLankaRealEstate</span>
+                  <span style="background:#F0F2F1;color:#4A5450;font-size:12px;border-radius:999px;padding:4px 10px;">#JAANEstates</span>
+                </div>
+
+                <div style="font-size:12px;font-weight:600;color:#4A5450;margin-bottom:8px;">Images (max 10)</div>
+                <div style="display:flex;gap:8px;margin-bottom:20px;">
+                  <div style="width:56px;height:56px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);border:2px solid #0B6B4F;"></div>
+                  <div style="width:56px;height:56px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);"></div>
+                  <div style="width:56px;height:56px;border-radius:6px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 6px,#E3E7E4 6px,#E3E7E4 12px);"></div>
+                  <div style="width:56px;height:56px;border-radius:6px;border:1px dashed #CBD2CD;display:flex;align-items:center;justify-content:center;color:#808B86;font-size:12px;">+ Add</div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid #E3E7E4;">
+                  <div style="height:36px;border-radius:8px;background:#0B6B4F;color:#FFFFFF;display:flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;cursor:pointer;">Publish now</div>
+                  <div style="height:36px;border-radius:8px;border:1px solid #E3E7E4;display:flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;color:#4A5450;cursor:pointer;">Schedule for later</div>
+                </div>
+              </div>
+
+              <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+                <div style="font-size:15px;font-weight:600;margin-bottom:14px;">Post preview</div>
+                <div style="border:1px solid #E3E7E4;border-radius:10px;overflow:hidden;">
+                  <div style="display:flex;align-items:center;gap:10px;padding:12px;">
+                    <div style="width:36px;height:36px;border-radius:999px;background:#E8F2EE;flex-shrink:0;"></div>
+                    <div><div style="font-size:13px;font-weight:600;">JAAN Estates</div><div style="font-size:11px;color:#808B86;">Just now</div></div>
+                  </div>
+                  <div style="padding:0 12px 12px;font-size:13px;color:#4A5450;">Charming 3-bedroom house in Nugegoda, walking distance to schools and the town centre. LKR 42.5M — negotiable.</div>
+                  <div style="height:200px;background:repeating-linear-gradient(45deg,#F0F2F1,#F0F2F1 10px,#E3E7E4 10px,#E3E7E4 20px);display:flex;align-items:center;justify-content:center;">
+                    <span style="font-family:monospace;font-size:11px;color:#808B86;background:#FFFFFF;padding:2px 6px;border-radius:4px;">photo grid (1 image)</span>
+                  </div>
+                  <div style="display:flex;gap:20px;padding:10px 12px;font-size:12px;color:#808B86;border-top:1px solid #E3E7E4;">
+                    <span>Like</span><span>Comment</span><span>Share</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#FFFFFF;border:1px solid #E3E7E4;border-radius:12px;padding:20px;">
+              <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Scheduled &amp; published posts</div>
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead><tr style="text-align:left;color:#808B86;"><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Post</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Status</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;">Time</th><th style="padding:8px 4px;border-bottom:1px solid #E3E7E4;font-weight:500;text-align:right;">Reach</th></tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">4BR House, Kandy — "Spacious family home…"</td><td style="padding:10px 4px;"><span style="background:#E7F3EC;color:#157347;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Published</span></td><td style="padding:10px 4px;color:#808B86;">28 Aug, 09:00</td><td class="num" style="padding:10px 4px;text-align:right;">3,240</td></tr>
+                  <tr style="border-bottom:1px solid #E3E7E4;"><td style="padding:10px 4px;">Commercial Unit, Colombo 03 — "Prime retail space…"</td><td style="padding:10px 4px;"><span style="background:#FDF3E2;color:#B4780D;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Scheduled</span></td><td style="padding:10px 4px;color:#808B86;">05 Sep, 08:00</td><td style="padding:10px 4px;text-align:right;color:#808B86;">—</td></tr>
+                  <tr><td style="padding:10px 4px;">Land, 12p, Malabe — "Rare corner block…"</td><td style="padding:10px 4px;"><span style="background:#FDECEA;color:#B42318;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;">Failed</span></td><td style="padding:10px 4px;color:#808B86;">20 Aug, 10:00</td><td style="padding:10px 4px;text-align:right;color:#808B86;">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    view: 'dashboard',
+    reportType: 'property-status',
+    range: '12M',
+    sidebarCollapsed: false,
+    propertiesView: 'table',
+    bookingTab: 'all',
+  };
+
+  navBase = { height:40, borderRadius:8, display:'flex', alignItems:'center', gap:10, padding:'0 10px', fontSize:14, cursor:'pointer' };
+  segBase = { padding:'8px 16px', borderRadius:6, fontSize:13, fontWeight:600, cursor:'pointer' };
+
+  seg(key) {
+    const active = this.state.reportType === key;
+    return { ...this.segBase, background: active ? '#FFFFFF' : 'transparent', color: active ? '#0B6B4F' : '#4A5450', boxShadow: active ? '0 1px 2px rgba(14,21,18,0.08)' : 'none' };
+  }
+
+  rangeChip(key) {
+    const active = this.state.range === key;
+    return { padding:'5px 12px', borderRadius:6, fontSize:12, fontWeight:600, cursor:'pointer', background: active ? '#FFFFFF' : 'transparent', color: active ? '#0B6B4F' : '#808B86', boxShadow: active ? '0 1px 2px rgba(14,21,18,0.08)' : 'none' };
+  }
+
+  viewToggle(key) {
+    const active = this.state.propertiesView === key;
+    return { padding:'8px 16px', borderRadius:6, fontSize:13, fontWeight:600, cursor:'pointer', background: active ? '#FFFFFF' : 'transparent', color: active ? '#0B6B4F' : '#808B86', boxShadow: active ? '0 1px 2px rgba(14,21,18,0.08)' : 'none' };
+  }
+
+  bookingTabStyle(key) {
+    const active = this.state.bookingTab === key;
+    return { padding:'10px 14px', fontSize:13, fontWeight:600, cursor:'pointer', color: active ? '#0B6B4F' : '#4A5450', borderBottom: active ? '2px solid #0B6B4F' : '2px solid transparent', display:'flex', gap:6 };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const navActive = { background:'#E8F2EE', color:'#0B6B4F', fontWeight:600, borderLeft:'3px solid #0B6B4F', paddingLeft:7 };
+    const navInactive = { color:'#4A5450', fontWeight:500, borderLeft:'3px solid transparent', paddingLeft:7 };
+    return {
+      isDashboard: s.view === 'dashboard',
+      isReports: s.view === 'reports',
+      setDashboard: () => this.setState({ view: 'dashboard' }),
+      setReports: () => this.setState({ view: 'reports' }),
+      dashboardNavStyle: { ...this.navBase, ...(s.view === 'dashboard' ? navActive : navInactive) },
+      reportsNavStyle: { ...this.navBase, ...(s.view === 'reports' ? navActive : navInactive) },
+      sidebarWidth: s.sidebarCollapsed ? '72px' : '256px',
+      sidebarExpanded: !s.sidebarCollapsed,
+      toggleSidebar: () => this.setState(st => ({ sidebarCollapsed: !st.sidebarCollapsed })),
+      rt: {
+        isPropertyStatus: s.reportType === 'property-status',
+        isSalesSummary: s.reportType === 'sales-summary',
+        isAgentPerformance: s.reportType === 'agent-performance',
+        isBookingReport: s.reportType === 'booking-report',
+        isInventoryAgeing: s.reportType === 'inventory-ageing',
+      },
+      setPropertyStatus: () => this.setState({ reportType: 'property-status' }),
+      setSalesSummary: () => this.setState({ reportType: 'sales-summary' }),
+      setAgentPerformance: () => this.setState({ reportType: 'agent-performance' }),
+      setBookingReport: () => this.setState({ reportType: 'booking-report' }),
+      setInventoryAgeing: () => this.setState({ reportType: 'inventory-ageing' }),
+      segPropertyStatusStyle: this.seg('property-status'),
+      segSalesSummaryStyle: this.seg('sales-summary'),
+      segAgentPerformanceStyle: this.seg('agent-performance'),
+      segBookingReportStyle: this.seg('booking-report'),
+      segInventoryAgeingStyle: this.seg('inventory-ageing'),
+      range7DStyle: this.rangeChip('7D'),
+      range30DStyle: this.rangeChip('30D'),
+      range90DStyle: this.rangeChip('90D'),
+      range12MStyle: this.rangeChip('12M'),
+
+      isProperties: s.view === 'properties',
+      isBookings: s.view === 'bookings',
+      isCalendar: s.view === 'calendar',
+      isFacebook: s.view === 'facebook',
+      setProperties: () => this.setState({ view: 'properties' }),
+      setBookings: () => this.setState({ view: 'bookings' }),
+      setCalendar: () => this.setState({ view: 'calendar' }),
+      setFacebook: () => this.setState({ view: 'facebook' }),
+      propertiesNavStyle: { ...this.navBase, ...(s.view === 'properties' ? navActive : navInactive) },
+      bookingsNavStyle: { ...this.navBase, ...(s.view === 'bookings' ? navActive : navInactive) },
+      calendarNavStyle: { ...this.navBase, ...(s.view === 'calendar' ? navActive : navInactive) },
+      facebookNavStyle: { ...this.navBase, ...(s.view === 'facebook' ? navActive : navInactive) },
+
+      propertiesTable: s.propertiesView === 'table',
+      propertiesGrid: s.propertiesView === 'grid',
+      setTableView: () => this.setState({ propertiesView: 'table' }),
+      setGridView: () => this.setState({ propertiesView: 'grid' }),
+      tableViewStyle: this.viewToggle('table'),
+      gridViewStyle: this.viewToggle('grid'),
+
+      setTabAll: () => this.setState({ bookingTab: 'all' }),
+      setTabPending: () => this.setState({ bookingTab: 'pending' }),
+      setTabConfirmed: () => this.setState({ bookingTab: 'confirmed' }),
+      setTabCompleted: () => this.setState({ bookingTab: 'completed' }),
+      setTabCancelled: () => this.setState({ bookingTab: 'cancelled' }),
+      setTabNoshow: () => this.setState({ bookingTab: 'noshow' }),
+      tabAllStyle: this.bookingTabStyle('all'),
+      tabPendingStyle: this.bookingTabStyle('pending'),
+      tabConfirmedStyle: this.bookingTabStyle('confirmed'),
+      tabCompletedStyle: this.bookingTabStyle('completed'),
+      tabCancelledStyle: this.bookingTabStyle('cancelled'),
+      tabNoshowStyle: this.bookingTabStyle('noshow'),
+    };
+  }
+}
+</script>
+</body>
+</html>

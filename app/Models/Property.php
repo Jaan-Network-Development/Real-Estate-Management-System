@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\PropertyFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+#[Fillable([
+    'reference_code', 'title', 'type', 'location_id', 'size_value', 'size_unit',
+    'price', 'status', 'bedrooms', 'bathrooms', 'agent_id', 'listed_date',
+    'sold_at', 'description', 'cover_image',
+])]
+class Property extends Model
+{
+    /** @use HasFactory<PropertyFactory> */
+    use HasFactory;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'size_value' => 'decimal:2',
+            'price' => 'decimal:2',
+            'listed_date' => 'date',
+            'sold_at' => 'date',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<Location, $this>
+     */
+    public function location(): BelongsTo
+    {
+        return $this->belongsTo(Location::class);
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function agent(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'agent_id');
+    }
+
+    /**
+     * @return HasMany<PropertyImage, $this>
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(PropertyImage::class)->orderBy('sort_order');
+    }
+
+    /**
+     * @return BelongsToMany<Category, $this>
+     */
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(Category::class);
+    }
+
+    /**
+     * @return BelongsToMany<Amenity, $this>
+     */
+    public function amenities(): BelongsToMany
+    {
+        return $this->belongsToMany(Amenity::class);
+    }
+
+    /**
+     * @return HasMany<Booking, $this>
+     */
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    /**
+     * @return HasMany<Inquiry, $this>
+     */
+    public function inquiries(): HasMany
+    {
+        return $this->hasMany(Inquiry::class);
+    }
+
+    /**
+     * @return HasMany<FacebookPost, $this>
+     */
+    public function facebookPosts(): HasMany
+    {
+        return $this->hasMany(FacebookPost::class);
+    }
+
+    public function formattedPrice(): string
+    {
+        return 'LKR '.$this->abbreviate((float) $this->price);
+    }
+
+    public function fullPrice(): string
+    {
+        return 'LKR '.number_format((float) $this->price, 0);
+    }
+
+    public function sizeLabel(): string
+    {
+        $value = rtrim(rtrim(number_format((float) $this->size_value, 2), '0'), '.');
+
+        return $this->size_unit === 'perches'
+            ? "{$value} perches"
+            : number_format((float) $this->size_value).' sq.ft';
+    }
+
+    public function metaLabel(): ?string
+    {
+        if (in_array($this->type, ['house', 'apartment'], true) && $this->bedrooms !== null) {
+            return "{$this->bedrooms} bed · {$this->bathrooms} bath · {$this->sizeLabel()}";
+        }
+
+        return null;
+    }
+
+    public function statusColor(): array
+    {
+        return match ($this->status) {
+            'available' => ['bg' => '#E7F3EC', 'text' => '#157347'],
+            'reserved' => ['bg' => '#FDF3E2', 'text' => '#B4780D'],
+            'sold' => ['bg' => '#F0F2F1', 'text' => '#808B86'],
+            default => ['bg' => '#F0F2F1', 'text' => '#808B86'],
+        };
+    }
+
+    private function abbreviate(float $value): string
+    {
+        if ($value >= 1_000_000) {
+            return number_format($value / 1_000_000, 1).'M';
+        }
+
+        if ($value >= 1_000) {
+            return number_format($value / 1_000, 1).'K';
+        }
+
+        return number_format($value);
+    }
+}
