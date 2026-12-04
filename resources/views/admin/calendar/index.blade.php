@@ -46,6 +46,9 @@
                     <div style="min-height:110px;border-right:1px solid #E3E7E4;border-bottom:1px solid #E3E7E4;padding:6px;{{ $day['inMonth'] ? '' : 'background:#FAFAF9;' }}">
                         <div style="font-size:12px;{{ $day['isToday'] ? 'display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#0B6B4F;color:#fff;font-weight:600;' : ($day['inMonth'] ? 'color:#0E1512;' : 'color:#CBD2CD;') }}">{{ $day['date']->day }}</div>
                         <div style="display:flex;flex-direction:column;gap:3px;margin-top:6px;">
+                            @foreach($day['leaves'] as $leave)
+                                <div style="font-size:10px;padding:2px 5px;border-radius:4px;background:#F0F2F1;color:#4A5450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $leave->user->name }} — {{ auth()->user()->isAdmin() || auth()->id() === $leave->user_id ? $leave->type.' leave' : 'on leave' }}</div>
+                            @endforeach
                             @foreach($day['bookings']->take(3) as $booking)
                                 @php $color = $booking->agent->color ?? '#808B86'; @endphp
                                 <a href="{{ route('admin.bookings.edit', $booking) }}" title="{{ $booking->customer->name }} — {{ $booking->property->title }}" style="display:block;font-size:10px;padding:2px 5px;border-radius:4px;background:color-mix(in srgb, {{ $color }} 15%, white);color:{{ $color }};text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $booking->scheduled_at->format('H:i') }} Viewing</a>

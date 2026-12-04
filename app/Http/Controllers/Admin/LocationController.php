@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Location;
+use App\Support\Tenancy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class LocationController extends Controller
@@ -25,7 +27,7 @@ class LocationController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:255', 'unique:locations,name']]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:255', Rule::unique('locations', 'name')->where('agency_id', Tenancy::id())]]);
         Location::create(['name' => $data['name'], 'slug' => Str::slug($data['name'])]);
 
         return redirect()->route('admin.locations.index')->with('success', 'Location added.');
@@ -38,7 +40,7 @@ class LocationController extends Controller
 
     public function update(Request $request, Location $location): RedirectResponse
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:255', 'unique:locations,name,'.$location->id]]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:255', Rule::unique('locations', 'name')->where('agency_id', Tenancy::id())->ignore($location->id)]]);
         $location->update(['name' => $data['name'], 'slug' => Str::slug($data['name'])]);
 
         return redirect()->route('admin.locations.index')->with('success', 'Location updated.');

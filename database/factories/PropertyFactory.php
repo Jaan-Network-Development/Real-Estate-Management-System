@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Location;
 use App\Models\Property;
 use App\Models\User;
+use Database\Factories\Concerns\BelongsToDefaultAgency;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class PropertyFactory extends Factory
 {
+    use BelongsToDefaultAgency;
+
     private static int $sequence = 1854;
 
     /**
@@ -27,6 +30,7 @@ class PropertyFactory extends Factory
         $bathrooms = $bedrooms !== null ? fake()->numberBetween(1, $bedrooms) : null;
 
         return [
+            'agency_id' => $this->defaultAgency(),
             'reference_code' => 'REF-'.self::$sequence++,
             'title' => $isLand
                 ? 'Land, '.fake()->numberBetween(6, 40).' perches'

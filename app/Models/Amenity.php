@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToAgency;
 use Database\Factories\AmenityFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Amenity extends Model
 {
     /** @use HasFactory<AmenityFactory> */
-    use HasFactory;
+    use BelongsToAgency, HasFactory;
 
     /**
      * @return BelongsToMany<Property, $this>

@@ -41,7 +41,7 @@ class ReportController extends Controller
         $reserved = Property::where('status', 'reserved')->count();
         $sold = Property::where('status', 'sold')->count();
 
-        $byType = collect(['land', 'house', 'apartment', 'commercial'])
+        $byType = collect(['land', 'house', 'apartment', 'condominium', 'villa', 'commercial'])
             ->map(fn (string $type) => ['type' => $type, 'count' => Property::where('type', $type)->count()]);
 
         $byLocation = Location::query()
@@ -50,9 +50,7 @@ class ReportController extends Controller
                 'properties as reserved_count' => fn ($q) => $q->where('status', 'reserved'),
                 'properties as sold_count' => fn ($q) => $q->where('status', 'sold'),
             ])
-            ->having('available_count', '>', 0)
-            ->orHaving('reserved_count', '>', 0)
-            ->orHaving('sold_count', '>', 0)
+            ->whereHas('properties', fn ($q) => $q->whereIn('status', ['available', 'reserved', 'sold']))
             ->orderByDesc('available_count')
             ->take(8)
             ->get();
@@ -93,7 +91,7 @@ class ReportController extends Controller
      */
     private function agentPerformance(): array
     {
-        $agents = User::where('role', 'agent')
+        $agents = User::inCurrentAgency()->where('role', 'agent')
             ->withCount([
                 'bookings',
                 'bookings as viewings' => fn ($q) => $q->whereIn('status', ['confirmed', 'completed']),

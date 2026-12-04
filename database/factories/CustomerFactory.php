@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Customer;
+use Database\Factories\Concerns\BelongsToDefaultAgency;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class CustomerFactory extends Factory
 {
+    use BelongsToDefaultAgency;
+
     /**
      * Define the model's default state.
      *
@@ -18,6 +21,7 @@ class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
+            'agency_id' => $this->defaultAgency(),
             'name' => fake()->name(),
             'email' => fake()->boolean(80) ? fake()->unique()->safeEmail() : null,
             'phone' => fake()->numerify('07########'),

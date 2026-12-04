@@ -34,7 +34,7 @@
                             <td style="padding:10px 16px;">{{ $category->name }}</td>
                             <td class="num" style="padding:10px 16px;text-align:right;">{{ $category->properties_count }}</td>
                             <td style="padding:10px 16px;text-align:right;">
-                                <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('Delete this category?');">
+                                <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" data-confirm="Delete this category?">
                                     @csrf @method('DELETE')
                                     <button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;">Delete</button>
                                 </form>
@@ -69,7 +69,7 @@
                             <td style="padding:10px 16px;">{{ $amenity->name }}</td>
                             <td class="num" style="padding:10px 16px;text-align:right;">{{ $amenity->properties_count }}</td>
                             <td style="padding:10px 16px;text-align:right;">
-                                <form method="POST" action="{{ route('admin.amenities.destroy', $amenity) }}" onsubmit="return confirm('Delete this amenity?');">
+                                <form method="POST" action="{{ route('admin.amenities.destroy', $amenity) }}" data-confirm="Delete this amenity?">
                                     @csrf @method('DELETE')
                                     <button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;">Delete</button>
                                 </form>

@@ -38,7 +38,7 @@
                         <td style="padding:10px 16px;">
                             <form method="POST" action="{{ route('admin.inquiries.status', $inquiry) }}">
                                 @csrf
-                                <select name="status" onchange="this.form.submit()" style="height:30px;border-radius:6px;border:1px solid #E3E7E4;font-size:12px;padding:0 6px;">
+                                <select name="status" data-autosubmit style="height:30px;border-radius:6px;border:1px solid #E3E7E4;font-size:12px;padding:0 6px;">
                                     <option value="new" @selected($inquiry->status === 'new')>New</option>
                                     <option value="unattended" @selected($inquiry->status === 'unattended')>Unattended</option>
                                     <option value="attended" @selected($inquiry->status === 'attended')>Attended</option>

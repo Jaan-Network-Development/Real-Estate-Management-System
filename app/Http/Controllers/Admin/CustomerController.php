@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
+use App\Models\Location;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -50,7 +51,7 @@ class CustomerController extends Controller
     {
         $customer->load('bookings.property');
 
-        return view('admin.customers.edit', ['customer' => $customer]);
+        return view('admin.customers.edit', ['customer' => $customer, 'locations' => Location::orderBy('name')->get()]);
     }
 
     public function update(Request $request, Customer $customer): RedirectResponse

@@ -6,6 +6,10 @@
     <x-breadcrumb :items="['Admin', 'Sales', 'Bookings', 'Edit']" />
     <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Edit Booking — {{ $booking->customer->name }}</h1>
 
+    <div style="max-width:640px;margin-bottom:16px;">
+        @include('partials.owner-card', ['property' => $booking->property])
+    </div>
+
     <form method="POST" action="{{ route('admin.bookings.update', $booking) }}">
         @csrf
         @method('PUT')
@@ -36,7 +40,7 @@
             </div>
 
             <div style="margin-top:16px;">
-                <x-form.label for="notes">Notes</x-form.label>
+                <x-form.label for="notes">Comments</x-form.label>
                 <x-form.textarea name="notes" :rows="3">{{ $booking->notes }}</x-form.textarea>
             </div>
         </x-card>

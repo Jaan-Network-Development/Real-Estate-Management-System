@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\FacebookAccount;
+use Database\Factories\Concerns\BelongsToDefaultAgency;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class FacebookAccountFactory extends Factory
 {
+    use BelongsToDefaultAgency;
+
     /**
      * Define the model's default state.
      *
@@ -18,6 +21,7 @@ class FacebookAccountFactory extends Factory
     public function definition(): array
     {
         return [
+            'agency_id' => $this->defaultAgency(),
             'page_name' => 'JAAN Estates',
             'follower_count' => fake()->numberBetween(5000, 30000),
             'connected' => true,

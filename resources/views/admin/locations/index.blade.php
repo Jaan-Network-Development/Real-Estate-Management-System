@@ -26,7 +26,7 @@
                         <td style="padding:10px 16px;text-align:right;">
                             <div style="display:flex;gap:12px;justify-content:flex-end;">
                                 <a href="{{ route('admin.locations.edit', $location) }}" style="color:#808B86;font-size:12px;font-weight:600;text-decoration:none;">Edit</a>
-                                <form method="POST" action="{{ route('admin.locations.destroy', $location) }}" onsubmit="return confirm('Delete this location?');">
+                                <form method="POST" action="{{ route('admin.locations.destroy', $location) }}" data-confirm="Delete this location?">
                                     @csrf @method('DELETE')
                                     <button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;">Delete</button>
                                 </form>

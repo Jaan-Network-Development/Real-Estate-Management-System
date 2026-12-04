@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToAgency;
 use Database\Factories\FacebookPostFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use Illuminate\Support\Str;
 class FacebookPost extends Model
 {
     /** @use HasFactory<FacebookPostFactory> */
-    use HasFactory;
+    use BelongsToAgency, HasFactory;
 
     /**
      * @return array<string, string>

@@ -23,6 +23,17 @@
     </div>
 </div>
 
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+    <div>
+        <x-form.label for="employee_code">Company ID</x-form.label>
+        <x-form.input name="employee_code" :value="$user->employee_code" />
+    </div>
+    <div>
+        <x-form.label for="designation">Designation</x-form.label>
+        <x-form.input name="designation" :value="$user->designation" />
+    </div>
+</div>
+
 <div style="margin-top:16px;">
     <x-form.label for="color">Calendar color</x-form.label>
     <input type="color" name="color" value="{{ old('color', $user->color ?: '#0B6B4F') }}" style="width:60px;height:36px;border-radius:8px;border:1px solid #E3E7E4;padding:2px;">

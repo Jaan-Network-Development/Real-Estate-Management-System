@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Property;
 use App\Models\User;
+use Database\Factories\Concerns\BelongsToDefaultAgency;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class BookingFactory extends Factory
 {
+    use BelongsToDefaultAgency;
+
     /**
      * Define the model's default state.
      *
@@ -23,6 +26,7 @@ class BookingFactory extends Factory
         $slotHour = fake()->randomElement([9, 10, 11, 12, 14, 15, 16, 17]);
 
         return [
+            'agency_id' => $this->defaultAgency(),
             'customer_id' => Customer::factory(),
             'property_id' => Property::factory(),
             'agent_id' => User::factory(),

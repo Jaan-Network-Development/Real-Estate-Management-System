@@ -13,7 +13,7 @@
 
             <div>
                 <x-form.label for="type">Type</x-form.label>
-                <x-form.select name="type" :value="$property->type" :options="['house' => 'House', 'land' => 'Land', 'apartment' => 'Apartment', 'commercial' => 'Commercial']" />
+                <x-form.select name="type" :value="$property->type" :options="['house' => 'House', 'land' => 'Land', 'apartment' => 'Apartment', 'condominium' => 'Condominium', 'villa' => 'Villa', 'commercial' => 'Commercial']" />
             </div>
 
             <div>
@@ -40,6 +40,31 @@
                 <x-form.label for="bathrooms">Bathrooms</x-form.label>
                 <x-form.input type="number" name="bathrooms" :value="$property->bathrooms" />
             </div>
+
+            <div>
+                <x-form.label for="listing_type">Listing</x-form.label>
+                <x-form.select name="listing_type" :value="$property->listing_type ?? 'sale'" :options="['sale' => 'Sale', 'rent' => 'Rent']" />
+            </div>
+
+            <div>
+                <x-form.label for="map_url">Location sharing link (https)</x-form.label>
+                <x-form.input type="url" name="map_url" :value="$property->map_url" />
+            </div>
+
+            @if(! $property->exists || $property->ownerVisibleTo(auth()->user()))
+                <div>
+                    <x-form.label for="owner_name">Owner name</x-form.label>
+                    <x-form.input name="owner_name" :value="$property->owner_name" />
+                </div>
+                <div>
+                    <x-form.label for="owner_phone">Owner number</x-form.label>
+                    <x-form.input name="owner_phone" :value="$property->owner_phone" />
+                </div>
+                <div style="grid-column:1 / -1;">
+                    <x-form.label for="owner_address">Owner address</x-form.label>
+                    <x-form.input name="owner_address" :value="$property->owner_address" />
+                </div>
+            @endif
 
             <div style="grid-column:1 / -1;">
                 <x-form.label for="description">Description</x-form.label>

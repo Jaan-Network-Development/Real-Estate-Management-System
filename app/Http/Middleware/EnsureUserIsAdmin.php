@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Audit;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,9 +14,13 @@ class EnsureUserIsAdmin
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string $role = 'admin'): Response
     {
-        abort_unless($request->user()?->isAdmin(), 403);
+        if ($request->user()?->role !== $role) {
+            Audit::log('authorization.denied', context: ['role' => $role, 'path' => $request->path()]);
+
+            abort(403);
+        }
 
         return $next($request);
     }

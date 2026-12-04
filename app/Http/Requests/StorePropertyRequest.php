@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Tenancy;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StorePropertyRequest extends FormRequest
 {
@@ -24,21 +26,26 @@ class StorePropertyRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'type' => ['required', 'in:house,land,apartment,commercial'],
-            'location_id' => ['nullable', 'exists:locations,id'],
+            'type' => ['required', 'in:house,land,apartment,commercial,condominium,villa'],
+            'listing_type' => ['sometimes', 'required', 'in:sale,rent'],
+            'owner_name' => ['nullable', 'string', 'max:255'],
+            'owner_phone' => ['nullable', 'string', 'max:50'],
+            'owner_address' => ['nullable', 'string', 'max:500'],
+            'map_url' => ['nullable', 'url:https', 'max:500'],
+            'location_id' => ['nullable', Rule::exists('locations', 'id')->where('agency_id', Tenancy::id())],
             'size_value' => ['required', 'numeric', 'min:0'],
             'size_unit' => ['required', 'in:perches,sqft'],
             'price' => ['required', 'numeric', 'min:0'],
             'status' => ['required', 'in:available,reserved,sold,draft'],
             'bedrooms' => ['nullable', 'integer', 'min:0'],
             'bathrooms' => ['nullable', 'integer', 'min:0'],
-            'agent_id' => ['nullable', 'exists:users,id'],
+            'agent_id' => ['nullable', Rule::exists('users', 'id')->where('agency_id', Tenancy::id())],
             'listed_date' => ['required', 'date'],
             'description' => ['nullable', 'string'],
             'categories' => ['nullable', 'array'],
-            'categories.*' => ['exists:categories,id'],
+            'categories.*' => [Rule::exists('categories', 'id')->where('agency_id', Tenancy::id())],
             'amenities' => ['nullable', 'array'],
-            'amenities.*' => ['exists:amenities,id'],
+            'amenities.*' => [Rule::exists('amenities', 'id')->where('agency_id', Tenancy::id())],
         ];
     }
 }

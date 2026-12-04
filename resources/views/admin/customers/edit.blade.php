@@ -46,4 +46,6 @@
             @endforelse
         </x-card>
     </div>
+
+    @include('admin.customers._requirements')
 @endsection

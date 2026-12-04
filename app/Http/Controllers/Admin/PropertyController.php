@@ -12,6 +12,7 @@ use App\Models\Property;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class PropertyController extends Controller
@@ -46,6 +47,8 @@ class PropertyController extends Controller
             $query->where('agent_id', $agentId);
         }
 
+        $request->validate(['min_price' => ['nullable', 'numeric'], 'max_price' => ['nullable', 'numeric']]);
+
         if ($minPrice = $request->input('min_price')) {
             $query->where('price', '>=', $minPrice);
         }
@@ -62,7 +65,7 @@ class PropertyController extends Controller
             'properties' => $properties,
             'view' => $view,
             'locations' => Location::orderBy('name')->get(),
-            'agents' => User::where('role', 'agent')->orderBy('name')->get(),
+            'agents' => User::inCurrentAgency()->where('role', 'agent')->orderBy('name')->get(),
             'filters' => $request->only(['q', 'type', 'status', 'location_id', 'agent_id', 'min_price', 'max_price']),
         ]);
     }
@@ -75,7 +78,7 @@ class PropertyController extends Controller
         return view('admin.properties.create', [
             'property' => new Property,
             'locations' => Location::orderBy('name')->get(),
-            'agents' => User::where('role', 'agent')->orderBy('name')->get(),
+            'agents' => User::inCurrentAgency()->where('role', 'agent')->orderBy('name')->get(),
             'categories' => Category::orderBy('name')->get(),
             'amenities' => Amenity::orderBy('name')->get(),
         ]);
@@ -86,11 +89,21 @@ class PropertyController extends Controller
      */
     public function store(StorePropertyRequest $request): RedirectResponse
     {
-        $property = Property::create([
-            ...$request->safe()->except(['categories', 'amenities']),
-            'reference_code' => $this->nextReferenceCode(),
-            'sold_at' => $request->input('status') === 'sold' ? now() : null,
-        ]);
+        $property = DB::transaction(function () use ($request): ?Property {
+            if ($request->user()->agency->remainingQuota('properties') === 0) {
+                return null;
+            }
+
+            return Property::create([
+                ...$request->safe()->except(['categories', 'amenities']),
+                'reference_code' => $this->nextReferenceCode(),
+                'sold_at' => $request->input('status') === 'sold' ? now() : null,
+            ]);
+        });
+
+        if (! $property) {
+            return back()->withInput()->with('error', 'Your plan\'s property limit has been reached.');
+        }
 
         $property->categories()->sync($request->input('categories', []));
         $property->amenities()->sync($request->input('amenities', []));
@@ -118,7 +131,7 @@ class PropertyController extends Controller
         return view('admin.properties.edit', [
             'property' => $property,
             'locations' => Location::orderBy('name')->get(),
-            'agents' => User::where('role', 'agent')->orderBy('name')->get(),
+            'agents' => User::inCurrentAgency()->where('role', 'agent')->orderBy('name')->get(),
             'categories' => Category::orderBy('name')->get(),
             'amenities' => Amenity::orderBy('name')->get(),
         ]);

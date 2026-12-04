@@ -12,7 +12,7 @@
         <div style="display:flex;gap:10px;flex-shrink:0;">
             <x-badge :bg="$property->statusColor()['bg']" :color="$property->statusColor()['text']">{{ ucfirst($property->status) }}</x-badge>
             <x-button variant="secondary" tag="a" href="{{ route('admin.properties.edit', $property) }}">Edit</x-button>
-            <form method="POST" action="{{ route('admin.properties.destroy', $property) }}" onsubmit="return confirm('Delete this property? This cannot be undone.');">
+            <form method="POST" action="{{ route('admin.properties.destroy', $property) }}" data-confirm="Delete this property? This cannot be undone.">
                 @csrf
                 @method('DELETE')
                 <x-button variant="danger" type="submit">Delete</x-button>
@@ -72,6 +72,8 @@
         </div>
 
         <div style="display:flex;flex-direction:column;gap:16px;">
+            @include('partials.owner-card')
+
             <x-card>
                 <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Agent</div>
                 @if($property->agent)

@@ -2,23 +2,28 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
+use App\Models\Concerns\BelongsToAgency;
 use Database\Factories\PropertyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Hidden(['owner_name', 'owner_phone', 'owner_address'])]
 #[Fillable([
     'reference_code', 'title', 'type', 'location_id', 'size_value', 'size_unit',
     'price', 'status', 'bedrooms', 'bathrooms', 'agent_id', 'listed_date',
     'sold_at', 'description', 'cover_image',
+    'listing_type', 'owner_name', 'owner_phone', 'owner_address', 'map_url',
 ])]
 class Property extends Model
 {
     /** @use HasFactory<PropertyFactory> */
-    use HasFactory;
+    use Auditable, BelongsToAgency, HasFactory;
 
     /**
      * @return array<string, string>
@@ -95,6 +100,14 @@ class Property extends Model
     public function facebookPosts(): HasMany
     {
         return $this->hasMany(FacebookPost::class);
+    }
+
+    /**
+     * Owner contact details are limited to admins, the assigned agent and agents granted access.
+     */
+    public function ownerVisibleTo(User $user): bool
+    {
+        return $user->isAdmin() || $this->agent_id === $user->id || $user->hasPermission('owners.view');
     }
 
     public function formattedPrice(): string

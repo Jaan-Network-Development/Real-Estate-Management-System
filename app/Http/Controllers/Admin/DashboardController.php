@@ -55,7 +55,7 @@ class DashboardController extends Controller
 
         $recentBookings = Booking::with(['customer', 'property'])->latest('scheduled_at')->take(5)->get();
 
-        $topAgents = User::where('role', 'agent')
+        $topAgents = User::inCurrentAgency()->where('role', 'agent')
             ->withCount('bookings')
             ->get()
             ->map(function (User $agent) {
@@ -73,17 +73,17 @@ class DashboardController extends Controller
         $activity = collect()
             ->merge(Property::with('agent')->latest('created_at')->take(2)->get()->map(fn (Property $p) => [
                 'color' => '#0B6B4F',
-                'text' => ($p->agent?->name ?? 'An agent')." listed <strong>{$p->title}</strong>",
+                'text' => e($p->agent?->name ?? 'An agent').' listed <strong>'.e($p->title).'</strong>',
                 'at' => $p->created_at,
             ]))
             ->merge(Booking::with(['customer'])->where('status', 'confirmed')->latest('updated_at')->take(2)->get()->map(fn (Booking $b) => [
                 'color' => '#1D6FA5',
-                'text' => "<strong>{$b->customer->name}</strong> confirmed a booking",
+                'text' => '<strong>'.e($b->customer->name).'</strong> confirmed a booking',
                 'at' => $b->updated_at,
             ]))
             ->merge(FacebookPost::with('property')->where('status', 'published')->latest('published_at')->take(2)->get()->map(fn (FacebookPost $f) => [
                 'color' => '#1D6FA5',
-                'text' => 'Facebook post published for <strong>'.($f->property->title ?? 'a listing').'</strong>',
+                'text' => 'Facebook post published for <strong>'.e($f->property->title ?? 'a listing').'</strong>',
                 'at' => $f->published_at,
             ]))
             ->sortByDesc('at')

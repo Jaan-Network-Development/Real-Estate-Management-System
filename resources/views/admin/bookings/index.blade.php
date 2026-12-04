@@ -58,7 +58,7 @@
                                     <form method="POST" action="{{ route('admin.bookings.complete', $booking) }}"><input type="hidden" name="_token" value="{{ csrf_token() }}"><button type="submit" style="color:#808B86;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;padding:0;">Complete</button></form>
                                 @endif
                                 <a href="{{ route('admin.bookings.edit', $booking) }}" style="color:#808B86;font-size:12px;font-weight:600;text-decoration:none;">Edit</a>
-                                <form method="POST" action="{{ route('admin.bookings.destroy', $booking) }}" onsubmit="return confirm('Delete this booking?');"><input type="hidden" name="_token" value="{{ csrf_token() }}"><input type="hidden" name="_method" value="DELETE"><button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;padding:0;">Delete</button></form>
+                                <form method="POST" action="{{ route('admin.bookings.destroy', $booking) }}" data-confirm="Delete this booking?"><input type="hidden" name="_token" value="{{ csrf_token() }}"><input type="hidden" name="_method" value="DELETE"><button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;padding:0;">Delete</button></form>
                             </div>
                             <form x-show="rescheduling" x-cloak method="POST" action="{{ route('admin.bookings.reschedule', $booking) }}" style="margin-top:8px;display:flex;gap:6px;">
                                 @csrf

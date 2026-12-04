@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\RolePermission;
+use Database\Factories\Concerns\BelongsToDefaultAgency;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class RolePermissionFactory extends Factory
 {
+    use BelongsToDefaultAgency;
+
     /**
      * Define the model's default state.
      *
@@ -18,6 +21,7 @@ class RolePermissionFactory extends Factory
     public function definition(): array
     {
         return [
+            'agency_id' => $this->defaultAgency(),
             'role' => fake()->randomElement(['admin', 'agent']),
             'permission_key' => fake()->unique()->slug(2),
             'allowed' => true,

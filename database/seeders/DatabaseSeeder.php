@@ -2,7 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Agency;
+use App\Models\Plan;
+use App\Support\Tenancy;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -11,7 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
+        if (app()->isProduction()) {
+            throw new RuntimeException('The demo seeders create accounts with known passwords and must not run in production.');
+        }
+
+        $agency = Agency::query()->firstOrCreate(
+            ['name' => 'JAAN Estates'],
+            ['plan_id' => Plan::query()->where('name', 'Enterprise')->value('id')]
+        );
+
+        Tenancy::run($agency->id, fn () => $this->call([
             LocationSeeder::class,
             CategorySeeder::class,
             AmenitySeeder::class,
@@ -24,6 +37,6 @@ class DatabaseSeeder extends Seeder
             FacebookPostSeeder::class,
             RolePermissionSeeder::class,
             SettingSeeder::class,
-        ]);
+        ]));
     }
 }

@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Category;
+use Database\Factories\Concerns\BelongsToDefaultAgency;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -11,6 +12,8 @@ use Illuminate\Support\Str;
  */
 class CategoryFactory extends Factory
 {
+    use BelongsToDefaultAgency;
+
     /**
      * Define the model's default state.
      *
@@ -21,6 +24,7 @@ class CategoryFactory extends Factory
         $name = fake()->unique()->words(2, true);
 
         return [
+            'agency_id' => $this->defaultAgency(),
             'name' => ucwords($name),
             'slug' => Str::slug($name),
         ];

@@ -37,7 +37,7 @@
                         <td style="padding:10px 16px;text-align:right;">
                             <div style="display:flex;gap:12px;justify-content:flex-end;">
                                 <a href="{{ route('admin.customers.edit', $customer) }}" style="color:#808B86;font-size:12px;font-weight:600;text-decoration:none;">Edit</a>
-                                <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" onsubmit="return confirm('Delete this customer? Their bookings will also be removed.');">
+                                <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" data-confirm="Delete this customer? Their bookings will also be removed.">
                                     @csrf @method('DELETE')
                                     <button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;">Delete</button>
                                 </form>

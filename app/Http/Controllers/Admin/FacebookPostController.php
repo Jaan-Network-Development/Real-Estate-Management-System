@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\FacebookAccount;
 use App\Models\FacebookPost;
 use App\Models\Property;
+use App\Support\Tenancy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class FacebookPostController extends Controller
@@ -24,7 +26,7 @@ class FacebookPostController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'property_id' => ['nullable', 'exists:properties,id'],
+            'property_id' => ['nullable', Rule::exists('properties', 'id')->where('agency_id', Tenancy::id())],
             'caption' => ['required', 'string', 'max:2000'],
             'hashtags' => ['nullable', 'string', 'max:500'],
             'action' => ['required', 'in:publish,schedule'],

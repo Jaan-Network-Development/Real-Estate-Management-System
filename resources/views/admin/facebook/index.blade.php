@@ -116,7 +116,7 @@
                                 @if($post->status === 'scheduled')
                                     <form method="POST" action="{{ route('admin.facebook.publish', $post) }}"><input type="hidden" name="_token" value="{{ csrf_token() }}"><button type="submit" style="color:#157347;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;padding:0;">Publish now</button></form>
                                 @endif
-                                <form method="POST" action="{{ route('admin.facebook.destroy', $post) }}" onsubmit="return confirm('Remove this post?');"><input type="hidden" name="_token" value="{{ csrf_token() }}"><input type="hidden" name="_method" value="DELETE"><button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;padding:0;">Remove</button></form>
+                                <form method="POST" action="{{ route('admin.facebook.destroy', $post) }}" data-confirm="Remove this post?"><input type="hidden" name="_token" value="{{ csrf_token() }}"><input type="hidden" name="_method" value="DELETE"><button type="submit" style="color:#B42318;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;padding:0;">Remove</button></form>
                             </div>
                         </td>
                     </tr>

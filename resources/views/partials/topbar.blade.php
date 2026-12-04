@@ -29,6 +29,7 @@
     <div x-data="{ open: false }" style="position:relative;">
         <button type="button" @click="open = !open" style="width:32px;height:32px;border-radius:999px;background:#E8F2EE;color:#0B6B4F;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;">{{ auth()->user()->initials() }}</button>
         <div x-show="open" x-cloak @click.outside="open = false" style="position:absolute;right:0;top:42px;background:#FFFFFF;border:1px solid #E3E7E4;border-radius:8px;box-shadow:0 4px 12px rgba(14,21,18,0.08);min-width:160px;padding:6px;z-index:20;">
+            <a href="{{ route('admin.staff.show', auth()->user()) }}" style="display:block;padding:8px 10px;border-radius:6px;font-size:13px;color:#0E1512;text-decoration:none;">My staff profile</a>
             <a href="{{ route('profile.edit') }}" style="display:block;padding:8px 10px;border-radius:6px;font-size:13px;color:#0E1512;text-decoration:none;">Profile</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

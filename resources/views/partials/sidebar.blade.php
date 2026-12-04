@@ -7,6 +7,7 @@
     <div style="flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:20px;">
         <div>
             <div x-show="sidebarExpanded" x-cloak style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Overview</div>
+            @if(auth()->user()->hasPermission('dashboard.view'))
             <x-sidebar-link route="admin.dashboard">
                 <div style="width:16px;height:16px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;flex-shrink:0;">
                     <div style="background:currentColor;border-radius:1.5px;"></div><div style="background:currentColor;border-radius:1.5px;opacity:0.55;"></div>
@@ -14,11 +15,13 @@
                 </div>
                 <span x-show="sidebarExpanded" x-cloak>Dashboard</span>
             </x-sidebar-link>
+            @endif
         </div>
 
         <div>
             <div x-show="sidebarExpanded" x-cloak style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Inventory</div>
             <div style="display:flex;flex-direction:column;gap:2px;">
+                @if(auth()->user()->hasPermission('properties.view'))
                 <x-sidebar-link route="admin.properties.index" :active="request()->routeIs('admin.properties.index', 'admin.properties.create', 'admin.properties.edit', 'admin.properties.show')">
                     <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
                         <div style="position:absolute;left:2px;top:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:6px solid currentColor;"></div>
@@ -26,6 +29,8 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Properties</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('properties.manage'))
                 <x-sidebar-link route="admin.properties.create">
                     <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px;position:relative;flex-shrink:0;">
                         <div style="position:absolute;left:50%;top:3px;bottom:3px;width:1.5px;background:currentColor;transform:translateX(-50%);"></div>
@@ -33,6 +38,8 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Add Property</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('properties.manage'))
                 <x-sidebar-link route="admin.properties.import">
                     <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
                         <div style="position:absolute;left:50%;top:0;width:1.5px;height:9px;background:currentColor;transform:translateX(-50%);"></div>
@@ -40,6 +47,8 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>CSV Import</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('categories.manage'))
                 <x-sidebar-link route="admin.categories-amenities.index">
                     <div style="width:16px;height:16px;display:flex;flex-direction:column;gap:3px;justify-content:center;flex-shrink:0;">
                         <div style="width:100%;height:2px;background:currentColor;border-radius:1px;"></div>
@@ -48,18 +57,22 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Categories &amp; Amenities</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('locations.manage'))
                 <x-sidebar-link route="admin.locations.index">
                     <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;position:relative;flex-shrink:0;">
                         <div style="position:absolute;left:50%;top:50%;width:5px;height:5px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%);"></div>
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Locations</span>
                 </x-sidebar-link>
+                @endif
             </div>
         </div>
 
         <div>
             <div x-show="sidebarExpanded" x-cloak style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Sales</div>
             <div style="display:flex;flex-direction:column;gap:2px;">
+                @if(auth()->user()->hasPermission('bookings.view'))
                 <x-sidebar-link route="admin.bookings.index">
                     <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px;position:relative;flex-shrink:0;">
                         <div style="position:absolute;left:0;right:0;top:0;height:4px;background:currentColor;border-radius:3px 3px 0 0;opacity:0.85;"></div>
@@ -67,6 +80,8 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Bookings</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('calendar.view'))
                 <x-sidebar-link route="admin.calendar.index">
                     <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px;position:relative;flex-shrink:0;">
                         <div style="position:absolute;left:0;right:0;top:0;height:4px;background:currentColor;border-radius:3px 3px 0 0;opacity:0.85;"></div>
@@ -76,6 +91,8 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Calendar</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('customers.manage'))
                 <x-sidebar-link route="admin.customers.index">
                     <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
                         <div style="position:absolute;left:50%;top:0;width:6px;height:6px;border-radius:50%;background:currentColor;transform:translateX(-50%);"></div>
@@ -83,6 +100,8 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Customers</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('inquiries.manage'))
                 <x-sidebar-link route="admin.inquiries.index">
                     <div style="width:16px;height:16px;display:flex;align-items:flex-end;gap:2px;flex-shrink:0;">
                         <div style="width:3px;height:6px;background:currentColor;opacity:0.55;"></div>
@@ -91,22 +110,26 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Inquiries Pipeline</span>
                 </x-sidebar-link>
+                @endif
             </div>
         </div>
 
         <div>
             <div x-show="sidebarExpanded" x-cloak style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Marketing</div>
             <div style="display:flex;flex-direction:column;gap:2px;">
+                @if(auth()->user()->hasPermission('facebook.manage'))
                 <x-sidebar-link route="admin.facebook.index">
                     <div style="width:16px;height:16px;border-radius:50%;background:currentColor;opacity:0.85;flex-shrink:0;"></div>
                     <span x-show="sidebarExpanded" x-cloak>Facebook Publishing</span>
                 </x-sidebar-link>
+                @endif
             </div>
         </div>
 
         <div>
             <div x-show="sidebarExpanded" x-cloak style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#808B86;text-transform:uppercase;padding:0 8px 6px;">Insights</div>
             <div style="display:flex;flex-direction:column;gap:2px;">
+                @if(auth()->user()->hasPermission('reports.view'))
                 <x-sidebar-link route="admin.reports.index" :active="request()->routeIs('admin.reports.index') && request('type', 'property-status') !== 'agent-performance'">
                     <div style="width:16px;height:16px;display:flex;align-items:flex-end;gap:2px;flex-shrink:0;">
                         <div style="width:3px;height:5px;background:currentColor;opacity:0.5;"></div>
@@ -115,6 +138,8 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Reports</span>
                 </x-sidebar-link>
+                @endif
+                @if(auth()->user()->hasPermission('reports.view'))
                 <x-sidebar-link route="admin.reports.index" :params="['type' => 'agent-performance']" :active="request()->routeIs('admin.reports.index') && request('type') === 'agent-performance'">
                     <div style="width:16px;height:16px;position:relative;flex-shrink:0;">
                         <div style="position:absolute;bottom:0;left:0;width:3px;height:6px;background:currentColor;opacity:0.5;"></div>
@@ -123,6 +148,7 @@
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Agent Performance</span>
                 </x-sidebar-link>
+                @endif
             </div>
         </div>
 
@@ -153,6 +179,10 @@
                         <div style="position:absolute;top:50%;right:0;width:3px;height:1.5px;background:currentColor;transform:translateY(-50%);"></div>
                     </div>
                     <span x-show="sidebarExpanded" x-cloak>Settings</span>
+                </x-sidebar-link>
+                <x-sidebar-link route="admin.audit.index">
+                    <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:3px;flex-shrink:0;"></div>
+                    <span x-show="sidebarExpanded" x-cloak>Audit Log</span>
                 </x-sidebar-link>
                 @endif
             </div>

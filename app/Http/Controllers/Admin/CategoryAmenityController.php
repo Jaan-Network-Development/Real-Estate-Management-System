@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Amenity;
 use App\Models\Category;
+use App\Support\Tenancy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class CategoryAmenityController extends Controller
@@ -23,7 +25,7 @@ class CategoryAmenityController extends Controller
 
     public function storeCategory(Request $request): RedirectResponse
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:255', 'unique:categories,name']]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:255', Rule::unique('categories', 'name')->where('agency_id', Tenancy::id())]]);
         Category::create(['name' => $data['name'], 'slug' => Str::slug($data['name'])]);
 
         return back()->with('success', 'Category added.');
@@ -38,7 +40,7 @@ class CategoryAmenityController extends Controller
 
     public function storeAmenity(Request $request): RedirectResponse
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:255', 'unique:amenities,name']]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:255', Rule::unique('amenities', 'name')->where('agency_id', Tenancy::id())]]);
         Amenity::create(['name' => $data['name'], 'slug' => Str::slug($data['name'])]);
 
         return back()->with('success', 'Amenity added.');

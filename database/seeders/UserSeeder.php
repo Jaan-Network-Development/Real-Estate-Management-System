@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Support\Tenancy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,12 +14,11 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->firstOrCreate(
+        $this->seedUser(
             ['email' => 'admin@jaanestates.test'],
             [
                 'name' => 'Nuwan Perera',
                 'password' => Hash::make('password'),
-                'email_verified_at' => now(),
                 'role' => 'admin',
                 'color' => '#7C3AED',
                 'is_active' => true,
@@ -34,17 +34,29 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($agents as $agent) {
-            User::query()->firstOrCreate(
+            $this->seedUser(
                 ['email' => $agent['email']],
                 [
                     'name' => $agent['name'],
                     'password' => Hash::make('password'),
-                    'email_verified_at' => now(),
                     'role' => 'agent',
                     'color' => $agent['color'],
                     'is_active' => true,
                 ]
             );
+        }
+    }
+
+    /**
+     * @param  array<string, string>  $match
+     * @param  array<string, mixed>  $attributes
+     */
+    private function seedUser(array $match, array $attributes): void
+    {
+        $user = User::query()->firstOrNew($match);
+
+        if (! $user->exists) {
+            $user->fill($attributes)->forceFill(['agency_id' => Tenancy::id(), 'email_verified_at' => now()])->save();
         }
     }
 }

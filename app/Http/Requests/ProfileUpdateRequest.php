@@ -26,6 +26,8 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            // Changing the sign-in address can take over an account, so re-authenticate.
+            'current_password' => $this->input('email') !== $this->user()->email ? ['required', 'current_password'] : ['exclude'],
         ];
     }
 }

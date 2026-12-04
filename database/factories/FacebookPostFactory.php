@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\FacebookPost;
 use App\Models\Property;
+use Database\Factories\Concerns\BelongsToDefaultAgency;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -11,6 +12,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class FacebookPostFactory extends Factory
 {
+    use BelongsToDefaultAgency;
+
     /**
      * Define the model's default state.
      *
@@ -19,6 +22,7 @@ class FacebookPostFactory extends Factory
     public function definition(): array
     {
         return [
+            'agency_id' => $this->defaultAgency(),
             'property_id' => Property::factory(),
             'caption' => fake()->paragraph(2),
             'hashtags' => '#SriLankaRealEstate, #JAANEstates',

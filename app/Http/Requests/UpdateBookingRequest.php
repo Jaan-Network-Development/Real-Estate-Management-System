@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Tenancy;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateBookingRequest extends FormRequest
 {
@@ -23,8 +25,8 @@ class UpdateBookingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'property_id' => ['required', 'exists:properties,id'],
-            'agent_id' => ['nullable', 'exists:users,id'],
+            'property_id' => ['required', Rule::exists('properties', 'id')->where('agency_id', Tenancy::id())],
+            'agent_id' => ['nullable', Rule::exists('users', 'id')->where('agency_id', Tenancy::id())],
             'scheduled_at' => ['required', 'date'],
             'channel' => ['required', 'in:app,portal,phone'],
             'status' => ['required', 'in:pending,confirmed,completed,cancelled,noshow'],

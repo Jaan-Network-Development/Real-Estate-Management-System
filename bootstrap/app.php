@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Middleware\EnforceAccountSecurity;
+use App\Http\Middleware\EnsureAgencyMember;
+use App\Http\Middleware\EnsurePermission;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,8 +17,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(SecurityHeaders::class);
+
+        // Signs out other sessions when a password changes.
+        $middleware->authenticateSessions();
+
+        $middleware->web(append: [EnforceAccountSecurity::class]);
+
         $middleware->alias([
-            'admin' => EnsureUserIsAdmin::class,
+            'role' => EnsureUserIsAdmin::class,
+            'agency' => EnsureAgencyMember::class,
+            'permission' => EnsurePermission::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -54,7 +54,7 @@ class BookingController extends Controller
             'booking' => new Booking,
             'customers' => Customer::orderBy('name')->get(),
             'properties' => Property::orderBy('title')->get(),
-            'agents' => User::where('role', 'agent')->orderBy('name')->get(),
+            'agents' => User::inCurrentAgency()->where('role', 'agent')->orderBy('name')->get(),
         ]);
     }
 
@@ -90,7 +90,7 @@ class BookingController extends Controller
         return view('admin.bookings.edit', [
             'booking' => $booking,
             'properties' => Property::orderBy('title')->get(),
-            'agents' => User::where('role', 'agent')->orderBy('name')->get(),
+            'agents' => User::inCurrentAgency()->where('role', 'agent')->orderBy('name')->get(),
         ]);
     }
 

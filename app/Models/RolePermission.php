@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
+use App\Models\Concerns\BelongsToAgency;
 use Database\Factories\RolePermissionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 class RolePermission extends Model
 {
     /** @use HasFactory<RolePermissionFactory> */
-    use HasFactory;
+    use Auditable, BelongsToAgency, HasFactory;
 
     /**
      * @return array<string, string>
