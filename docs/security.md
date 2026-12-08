@@ -11,12 +11,13 @@ This is a design record and self-assessment, not a certification or an independe
 | Secret | Password hashes, MFA seeds, recovery codes, app and DB keys | Nobody through the UI | bcrypt; seeds encrypted; recovery codes hashed; keys only in the environment |
 | Restricted | Sick leave (health related) | The person, agency admins | Others only see "on leave" |
 | Restricted | Property owner name, number, address | Admins, assigned agent, agents granted `owners.view` | Field-level checks on read and write |
-| Restricted | Accounting data (not built yet) | See "Before accounting is built" | |
+| Restricted | Commissions, income and expenses | Agency admins | Admin-only (MFA mandatory); entries immutable, corrected by reversal; audit log |
 | Confidential | Client contacts, requirements, budgets, inquiries, bookings, calls | Members of the owning agency, by permission | Tenant isolation, TLS, audit log |
 | Confidential | Staff photos, company ID, annual leave, report comments | The agency (comments: person and admins) | Photos stored privately, re-encoded |
 | Internal | Listings, locations, settings, subscription status | The agency; super admin sees subscription and counts only | Tenant isolation |
 
-Retention: nothing is deleted automatically. A retention period for client data, leave and audit logs is still to be decided,
+Retention: an agency may set a period (6 to 120 months, 24 suggested) after which inquiries are deleted daily; the default is to keep them.
+Nothing else is deleted automatically. Periods for customers, leave, finance entries and audit logs are still to be decided,
 as are obligations under Sri Lanka's Personal Data Protection Act (confirm with a lawyer).
 
 ## Roles and authorization (V8)
@@ -63,7 +64,14 @@ CSV import and photo upload limits (V5). Append-only audit log of sign-ins, deni
 | 16.4 | Audit log is append-only in the application only. Ship it to a separate system and revoke UPDATE/DELETE in the database. |
 | 6.3.7 | No email notice when sign-in details change (Level 3). |
 
-## Before accounting is built
+## Public inquiry form
+
+The only unauthenticated write. Signed per-agency URL, CSRF token, 5 submissions a minute per address, honeypot field,
+closed for suspended or expired agencies, and it reveals no property data. No CAPTCHA.
+
+## Before full accounting is built
+
+Today's module records commissions, income and expenses only. It has no export, ledger or second approver.
 
 1. Separate permissions for viewing, entering and approving; MFA mandatory for anyone holding them.
 2. Posted journal entries are immutable; corrections are reversing entries (2.3.3: database transactions).

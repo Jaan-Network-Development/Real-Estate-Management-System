@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ClientRequirementController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FacebookPostController;
+use App\Http\Controllers\Admin\FinanceController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\MonthEndReportController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Admin\StaffProfileController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Platform\AgencyController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicInquiryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -28,6 +30,11 @@ Route::get('/', function () {
 });
 
 Route::redirect('/dashboard', '/admin/dashboard')->name('dashboard');
+
+Route::middleware('signed')->group(function () {
+    Route::get('/enquire/{agency}', [PublicInquiryController::class, 'create'])->middleware('throttle:60,1')->name('enquiry.create');
+    Route::post('/enquire/{agency}', [PublicInquiryController::class, 'store'])->middleware('throttle:5,1')->name('enquiry.store');
+});
 
 Route::middleware(['auth', 'throttle:app'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -119,6 +126,9 @@ Route::middleware(['auth', 'throttle:app', 'agency'])->prefix('admin')->name('ad
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
         Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
+        Route::get('/finance', [FinanceController::class, 'index'])->name('finance.index');
+        Route::post('/finance', [FinanceController::class, 'store'])->name('finance.store');
+        Route::post('/finance/{entry}/reverse', [FinanceController::class, 'reverse'])->name('finance.reverse');
     });
 });
 

@@ -153,6 +153,16 @@
             </div>
         </div>
 
+        @if(auth()->user()->isAdmin())
+        <div>
+            <div x-show="sidebarExpanded || mobileNav" x-cloak style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#526071;text-transform:uppercase;padding:0 8px 6px;">Finance</div>
+            <x-sidebar-link route="admin.finance.index">
+                <div style="width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;flex-shrink:0;"></div>
+                <span x-show="sidebarExpanded || mobileNav" x-cloak>Commissions &amp; Expenses</span>
+            </x-sidebar-link>
+        </div>
+        @endif
+
         <div>
             <div x-show="sidebarExpanded || mobileNav" x-cloak style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:#526071;text-transform:uppercase;padding:0 8px 6px;">Manage</div>
             <div style="display:flex;flex-direction:column;gap:2px;">
