@@ -1,35 +1,22 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+@extends(auth()->user()->isSuperAdmin() ? 'layouts.platform' : 'layouts.admin')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
+@section('title', 'Profile')
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
+@section('content')
+    <x-page-header title="Profile" subtitle="Your account details, password and sign-in security." />
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.mfa-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+    <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <div class="glass p-5 lg:p-6">
+            @include('profile.partials.update-profile-information-form')
+        </div>
+        <div class="glass p-5 lg:p-6">
+            @include('profile.partials.update-password-form')
+        </div>
+        <div class="glass p-5 lg:p-6">
+            @include('profile.partials.mfa-form')
+        </div>
+        <div class="glass p-5 lg:p-6">
+            @include('profile.partials.delete-user-form')
         </div>
     </div>
-</x-app-layout>
+@endsection

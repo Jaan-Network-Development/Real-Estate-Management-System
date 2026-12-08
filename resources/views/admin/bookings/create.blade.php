@@ -3,17 +3,16 @@
 @section('title', 'New Booking')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Sales', 'Bookings', 'New Booking']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">New Booking</h1>
+    <x-page-header title="New Booking" :crumbs="['Admin', 'Sales', 'Bookings', 'New Booking']" />
 
     <form method="POST" action="{{ route('admin.bookings.store') }}" x-data="{ newCustomer: false }">
         @csrf
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <x-card>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
                     <x-form.label>Customer</x-form.label>
-                    <button type="button" @click="newCustomer = !newCustomer" style="font-size:12px;color:#0B6B4F;background:none;border:none;cursor:pointer;font-weight:600;" x-text="newCustomer ? 'Choose existing customer' : '+ New customer'"></button>
+                    <button type="button" @click="newCustomer = !newCustomer" style="font-size:12px;color:#0369A1;background:none;border:none;cursor:pointer;font-weight:600;" x-text="newCustomer ? 'Choose existing customer' : '+ New customer'"></button>
                 </div>
 
                 <div x-show="!newCustomer">
@@ -49,7 +48,7 @@
                     <x-form.input type="datetime-local" name="scheduled_at" :value="now()->format('Y-m-d\TH:i')" />
                 </div>
 
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" style="margin-top:16px;">
                     <div>
                         <x-form.label for="channel">Channel</x-form.label>
                         <x-form.select name="channel" value="app" :options="['app' => 'App', 'portal' => 'Portal', 'phone' => 'Phone']" />

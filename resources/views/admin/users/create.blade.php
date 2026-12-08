@@ -3,8 +3,7 @@
 @section('title', 'Add User')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Manage', 'Agents & Users', 'Add']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Add User</h1>
+    <x-page-header title="Add User" :crumbs="['Admin', 'Manage', 'Agents & Users', 'Add']" />
 
     <x-card style="max-width:480px;">
         <form method="POST" action="{{ route('admin.users.store') }}">

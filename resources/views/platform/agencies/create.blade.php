@@ -1,7 +1,7 @@
 @extends('layouts.platform')
 @section('title', 'Add agency')
 @section('content')
-    <h1 style="font-size:24px;font-weight:600;margin:0 0 20px;">Add agency</h1>
+    <x-page-header title="Add agency" />
     <x-card style="max-width:520px;">
         <form method="POST" action="{{ route('platform.agencies.store') }}">
             @csrf

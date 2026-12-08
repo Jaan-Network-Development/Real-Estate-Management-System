@@ -1,7 +1,7 @@
 @props(['name', 'options' => [], 'value' => null, 'placeholder' => null])
 @php $selected = old($name, $value); @endphp
 <select name="{{ $name }}" id="{{ $name }}"
-    {{ $attributes->merge(['style' => 'width:100%;height:36px;border-radius:8px;border:1px solid #E3E7E4;padding:0 10px;font-size:13px;color:#0E1512;background:#FFFFFF;']) }}>
+    {{ $attributes->merge(['style' => 'width:100%;height:36px;border-radius:999px;border:1px solid #D3DCE6;padding:0 32px 0 14px;font-size:13px;color:#111827;background:#FFFFFF;']) }}>
     @if($placeholder)
         <option value="">{{ $placeholder }}</option>
     @endif

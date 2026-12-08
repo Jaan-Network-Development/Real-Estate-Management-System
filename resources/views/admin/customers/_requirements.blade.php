@@ -3,7 +3,7 @@
     <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Client requirements</div>
     <form method="POST" action="{{ route('admin.customers.requirements', $customer) }}">
         @csrf @method('PUT')
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
             <div><x-form.label for="listing_type">Property</x-form.label><x-form.select name="listing_type" :value="$r['listing_type'] ?? null" placeholder="— Any —" :options="['sale' => 'Sale', 'rent' => 'Rent']" /></div>
             <div><x-form.label for="property_type">Property type</x-form.label><x-form.select name="property_type" :value="$r['property_type'] ?? null" placeholder="— Any —" :options="['house' => 'House', 'apartment' => 'Apartment', 'land' => 'Land', 'condominium' => 'Condominium', 'villa' => 'Villa', 'commercial' => 'Commercial']" /></div>
             <div><x-form.label for="location_id">Location</x-form.label><x-form.select name="location_id" :value="$r['location_id'] ?? null" placeholder="— Any —" :options="$locations->pluck('name', 'id')" /></div>
@@ -25,7 +25,7 @@
         <x-button type="submit">Save requirements</x-button>
     </form>
 
-    <form method="POST" action="{{ route('admin.customers.calls', $customer) }}" style="display:flex;gap:10px;align-items:center;margin-top:20px;">
+    <form method="POST" action="{{ route('admin.customers.calls', $customer) }}" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;">
         @csrf
         <span style="font-size:13px;">Log a call:</span>
         <div style="width:220px;"><x-form.select name="outcome" :options="['positive' => 'Positive response', 'negative' => 'Negative response', 'unresponsive' => 'Unresponsive']" /></div>

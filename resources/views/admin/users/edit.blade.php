@@ -3,8 +3,7 @@
 @section('title', 'Edit User')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Manage', 'Agents & Users', 'Edit']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Edit {{ $user->name }}</h1>
+    <x-page-header :title="'Edit ' . ($user->name)" :crumbs="['Admin', 'Manage', 'Agents & Users', 'Edit']" />
 
     <x-card style="max-width:480px;">
         <form method="POST" action="{{ route('admin.users.update', $user) }}">

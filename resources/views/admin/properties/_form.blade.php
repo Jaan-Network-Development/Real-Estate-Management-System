@@ -3,9 +3,9 @@
     $selectedAmenities = old('amenities', $property->amenities->pluck('id')->all());
 @endphp
 
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">
     <x-card>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div style="grid-column:1 / -1;">
                 <x-form.label for="title">Title</x-form.label>
                 <x-form.input name="title" :value="$property->title" required />
@@ -98,7 +98,7 @@
             <x-form.label>Categories</x-form.label>
             <div style="display:flex;flex-direction:column;gap:6px;">
                 @foreach($categories as $category)
-                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A5450;">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#334155;">
                         <input type="checkbox" name="categories[]" value="{{ $category->id }}" @checked(in_array($category->id, $selectedCategories))>
                         {{ $category->name }}
                     </label>
@@ -110,7 +110,7 @@
             <x-form.label>Amenities</x-form.label>
             <div style="display:flex;flex-direction:column;gap:6px;">
                 @foreach($amenities as $amenity)
-                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A5450;">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#334155;">
                         <input type="checkbox" name="amenities[]" value="{{ $amenity->id }}" @checked(in_array($amenity->id, $selectedAmenities))>
                         {{ $amenity->name }}
                     </label>

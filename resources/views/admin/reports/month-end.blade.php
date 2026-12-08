@@ -1,10 +1,9 @@
 @extends('layouts.admin')
 @section('title', 'Month End Report')
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Insights', 'Month End Report']" />
-    <h1 style="font-size:24px;font-weight:600;margin:0 0 16px;">Month End Report — {{ $month->format('F Y') }} · {{ $member?->name ?? 'Whole agency' }}</h1>
+    <x-page-header :title="'Month End Report — ' . ($month->format('F Y')) . ' · ' . ($member?->name ?? 'Whole agency')" :crumbs="['Admin', 'Insights', 'Month End Report']" />
 
-    <form method="GET" action="{{ route('admin.month-end.index') }}" style="display:flex;gap:10px;margin-bottom:20px;">
+    <form method="GET" action="{{ route('admin.month-end.index') }}" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
         <div><x-form.input type="month" name="month" :value="$month->format('Y-m')" /></div>
         @if($members->isNotEmpty())
             <div style="width:220px;"><x-form.select name="user" :value="$member?->id" placeholder="Whole agency" :options="$members->pluck('name', 'id')" /></div>
@@ -24,14 +23,14 @@
             $panels['Properties acquired'][$label.' — rent'] = $acquired[$type.'.rent'] ?? 0;
         }
     @endphp
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;">
         @foreach($panels as $title => $rows)
             <x-card>
                 <div style="font-size:15px;font-weight:600;margin-bottom:12px;">{{ $title }}</div>
                 @foreach($rows as $label => $value)
                     <div style="font-size:13px;margin-bottom:8px;">
                         <div style="display:flex;justify-content:space-between;"><span>{{ $label }}</span><span>{{ $value }}</span></div>
-                        <div style="height:8px;background:#F0F2F1;border-radius:4px;"><div style="height:8px;border-radius:4px;background:#0B6B4F;width:{{ round($value / max(1, array_sum($rows)) * 100) }}%;"></div></div>
+                        <div style="height:8px;background:#E2E8F0;border-radius:4px;"><div style="height:8px;border-radius:4px;background:#0369A1;width:{{ round($value / max(1, array_sum($rows)) * 100) }}%;"></div></div>
                     </div>
                 @endforeach
             </x-card>

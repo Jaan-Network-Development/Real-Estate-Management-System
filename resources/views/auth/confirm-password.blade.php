@@ -1,7 +1,5 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
+    <x-auth-heading title="Confirm it is you">This is a secure area. Please enter your password to continue.</x-auth-heading>
 
     <form method="POST" action="{{ route('password.confirm') }}">
         @csrf

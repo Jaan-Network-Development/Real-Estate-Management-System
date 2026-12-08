@@ -3,8 +3,7 @@
 @section('title', 'Edit Booking')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Sales', 'Bookings', 'Edit']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Edit Booking — {{ $booking->customer->name }}</h1>
+    <x-page-header :title="'Edit Booking — ' . ($booking->customer->name)" :crumbs="['Admin', 'Sales', 'Bookings', 'Edit']" />
 
     <div style="max-width:640px;margin-bottom:16px;">
         @include('partials.owner-card', ['property' => $booking->property])
@@ -28,7 +27,7 @@
                 <x-form.input type="datetime-local" name="scheduled_at" :value="$booking->scheduled_at->format('Y-m-d\TH:i')" />
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" style="margin-top:16px;">
                 <div>
                     <x-form.label for="channel">Channel</x-form.label>
                     <x-form.select name="channel" :value="$booking->channel" :options="['app' => 'App', 'portal' => 'Portal', 'phone' => 'Phone']" />

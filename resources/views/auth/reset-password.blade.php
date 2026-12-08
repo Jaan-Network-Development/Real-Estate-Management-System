@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <x-auth-heading title="Choose a new password">Use at least 12 characters.</x-auth-heading>
+
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 

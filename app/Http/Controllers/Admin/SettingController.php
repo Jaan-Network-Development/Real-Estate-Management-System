@@ -10,7 +10,7 @@ use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    private const KEYS = ['site_name', 'currency', 'contact_email', 'timezone'];
+    private const KEYS = ['site_name', 'currency', 'contact_email', 'timezone', 'annual_sales_target'];
 
     public function index(): View
     {
@@ -26,6 +26,7 @@ class SettingController extends Controller
             'currency' => ['required', 'string', 'max:10'],
             'contact_email' => ['required', 'email', 'max:255'],
             'timezone' => ['required', 'string', 'max:255'],
+            'annual_sales_target' => ['nullable', 'numeric', 'min:0', 'max:999999999999'],
         ]);
 
         foreach ($data as $key => $value) {

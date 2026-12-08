@@ -3,8 +3,7 @@
 @section('title', 'Add Location')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Inventory', 'Locations', 'Add']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Add Location</h1>
+    <x-page-header title="Add Location" :crumbs="['Admin', 'Inventory', 'Locations', 'Add']" />
 
     <x-card style="max-width:480px;">
         <form method="POST" action="{{ route('admin.locations.store') }}">

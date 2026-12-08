@@ -1,4 +1,4 @@
-<form method="POST" action="{{ route('logout') }}" class="mt-4">
+<form method="POST" action="{{ route('logout') }}" class="mt-6 text-center">
     @csrf
-    <button type="submit" class="underline text-sm text-gray-600">Log out</button>
+    <button type="submit" class="text-sm font-semibold text-slate-500 hover:text-[#111827]">Log out</button>
 </form>

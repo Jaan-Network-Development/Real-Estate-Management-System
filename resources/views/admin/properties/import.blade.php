@@ -3,11 +3,10 @@
 @section('title', 'Import Properties')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Inventory', 'Properties', 'CSV Import']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">CSV Import</h1>
+    <x-page-header title="CSV Import" :crumbs="['Admin', 'Inventory', 'Properties', 'CSV Import']" />
 
     <x-card style="max-width:640px;">
-        <div style="font-size:13px;color:#4A5450;margin-bottom:16px;line-height:1.6;">
+        <div style="font-size:13px;color:#334155;margin-bottom:16px;line-height:1.6;">
             Upload a CSV with a header row: <code>title,type,location,size_value,size_unit,price,status,bedrooms,bathrooms,listed_date</code>.
             <br>Accepted <code>type</code>: house, land, apartment, commercial. Accepted <code>status</code>: available, reserved, sold, draft.
         </div>

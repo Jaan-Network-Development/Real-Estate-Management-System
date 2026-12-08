@@ -1,9 +1,8 @@
 @extends('layouts.admin')
 @section('title', $member->name)
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Staff', $member->name]" />
-    <h1 style="font-size:24px;font-weight:600;margin:0 0 20px;">Staff Profile</h1>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <x-page-header title="Staff Profile" :crumbs="['Admin', 'Staff', $member->name]" />
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <x-card>
             @if($member->photo_path)
                 <img src="{{ route('admin.staff.photo', $member) }}" alt="Profile picture of {{ $member->name }}" width="140" height="140" style="border-radius:12px;">
@@ -17,7 +16,7 @@
             </div>
             <form method="POST" action="{{ route('admin.staff.photo.store', $member) }}" enctype="multipart/form-data" style="margin-top:12px;">
                 @csrf
-                <input type="file" name="photo" accept="image/jpeg,image/png" required style="font-size:13px;">
+                <input type="file" name="photo" accept="image/jpeg,image/png" required style="font-size:13px;max-width:100%;margin-bottom:8px;">
                 <x-button variant="secondary" type="submit">Upload photo</x-button>
                 @error('photo')<div style="color:#B42318;font-size:12px;">{{ $message }}</div>@enderror
             </form>
@@ -30,7 +29,7 @@
             </div>
             <div style="font-size:15px;font-weight:600;margin:16px 0 8px;">Upcoming leave</div>
             @forelse($upcoming as $leave)
-                <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #E3E7E4;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #D3DCE6;">
                     <span>{{ $leave->starts_on->format('d M Y') }} – {{ $leave->ends_on->format('d M Y') }}: {{ ucfirst($leave->type) }}</span>
                     @if(auth()->user()->isAdmin() || $leave->starts_on->isFuture())
                         <form method="POST" action="{{ route('admin.leaves.destroy', $leave) }}" data-confirm="Remove this leave?">
@@ -39,10 +38,10 @@
                     @endif
                 </div>
             @empty
-                <div style="font-size:13px;color:#808B86;">None.</div>
+                <div style="font-size:13px;color:#526071;">None.</div>
             @endforelse
 
-            <form method="POST" action="{{ route('admin.staff.leaves.store', $member) }}" style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <form method="POST" action="{{ route('admin.staff.leaves.store', $member) }}" class="grid grid-cols-1 sm:grid-cols-3 gap-2" style="margin-top:16px;">
                 @csrf
                 <x-form.select name="type" :options="['annual' => 'Annual', 'sick' => 'Sick']" />
                 <div><x-form.input type="date" name="starts_on" required aria-label="From" /></div>

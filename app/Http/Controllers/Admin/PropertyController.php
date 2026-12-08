@@ -35,10 +35,6 @@ class PropertyController extends Controller
             $query->where('type', $type);
         }
 
-        if ($status = $request->string('status')->value()) {
-            $query->where('status', $status);
-        }
-
         if ($locationId = $request->integer('location_id')) {
             $query->where('location_id', $locationId);
         }
@@ -59,11 +55,28 @@ class PropertyController extends Controller
 
         $view = $request->string('view')->value() === 'grid' ? 'grid' : 'table';
 
-        $properties = $query->latest('listed_date')->paginate(20)->withQueryString();
+        // Counted before the status filter so every chip shows what it would lead to.
+        $statusCounts = (clone $query)->toBase()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+
+        if ($status = $request->string('status')->value()) {
+            $query->where('status', $status);
+        }
+
+        $sort = $request->string('sort')->value();
+
+        match ($sort) {
+            'price_high' => $query->orderByDesc('price'),
+            'price_low' => $query->orderBy('price'),
+            default => $query->latest('listed_date'),
+        };
+
+        $properties = $query->orderByDesc('id')->paginate(20)->withQueryString();
 
         return view('admin.properties.index', [
             'properties' => $properties,
             'view' => $view,
+            'sort' => $sort,
+            'statusCounts' => $statusCounts,
             'locations' => Location::orderBy('name')->get(),
             'agents' => User::inCurrentAgency()->where('role', 'agent')->orderBy('name')->get(),
             'filters' => $request->only(['q', 'type', 'status', 'location_id', 'agent_id', 'min_price', 'max_price']),

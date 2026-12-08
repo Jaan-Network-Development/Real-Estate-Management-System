@@ -11,7 +11,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body style="margin:0;font-family:'Inter',sans-serif;" class="antialiased">
-    <div x-data="{ sidebarExpanded: localStorage.getItem('sidebarExpanded') !== 'false' }" x-init="$watch('sidebarExpanded', value => localStorage.setItem('sidebarExpanded', value))" style="display:flex;min-height:100vh;background:#F6F7F6;color:#0E1512;">
+    <div x-data="{ sidebarExpanded: localStorage.getItem('sidebarExpanded') !== 'false', mobileNav: false }" @keydown.escape.window="mobileNav = false" @resize.window="if (window.innerWidth >= 1024) mobileNav = false" x-init="$watch('sidebarExpanded', value => localStorage.setItem('sidebarExpanded', value))" class="breeze-bg" style="display:flex;min-height:100vh;color:#111827;">
+
+        <div x-show="mobileNav" x-cloak @click="mobileNav = false" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
 
         @include('partials.sidebar')
 
@@ -19,7 +21,7 @@
             @include('partials.topbar')
 
             <div style="flex:1;overflow-y:auto;">
-                <div style="max-width:1440px;margin:0 auto;padding:32px;">
+                <div class="px-3 pt-3 pb-28 lg:px-4 lg:pt-4 lg:pb-6" style="max-width:1440px;margin:0 auto;">
                     @if (session('success'))
                         <div style="background:#E7F3EC;color:#157347;border:1px solid #157347;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:500;margin-bottom:20px;">{{ session('success') }}</div>
                     @endif
@@ -31,6 +33,8 @@
                 </div>
             </div>
         </div>
+
+        @include('partials.dock')
     </div>
 </body>
 </html>

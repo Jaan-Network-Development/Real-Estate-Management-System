@@ -3,8 +3,7 @@
 @section('title', 'Add Property')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Inventory', 'Properties', 'Add Property']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Add Property</h1>
+    <x-page-header title="Add Property" :crumbs="['Admin', 'Inventory', 'Properties', 'Add Property']" />
 
     <form method="POST" action="{{ route('admin.properties.store') }}">
         @csrf

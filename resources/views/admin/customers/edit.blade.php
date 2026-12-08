@@ -3,10 +3,9 @@
 @section('title', 'Edit Customer')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Sales', 'Customers', 'Edit']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Edit Customer</h1>
+    <x-page-header title="Edit Customer" :crumbs="['Admin', 'Sales', 'Customers', 'Edit']" />
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <x-card>
             <form method="POST" action="{{ route('admin.customers.update', $customer) }}">
                 @csrf
@@ -34,15 +33,15 @@
         <x-card>
             <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Booking history</div>
             @forelse($customer->bookings as $booking)
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E3E7E4;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #D3DCE6;">
                     <div>
                         <div style="font-size:13px;font-weight:600;">{{ $booking->property->title }}</div>
-                        <div style="font-size:12px;color:#808B86;">{{ $booking->scheduled_at->format('d M Y, H:i') }}</div>
+                        <div style="font-size:12px;color:#526071;">{{ $booking->scheduled_at->format('d M Y, H:i') }}</div>
                     </div>
                     <x-badge :bg="$booking->statusColor()['bg']" :color="$booking->statusColor()['text']">{{ $booking->statusLabel() }}</x-badge>
                 </div>
             @empty
-                <div style="color:#808B86;font-size:13px;">No bookings yet.</div>
+                <div style="color:#526071;font-size:13px;">No bookings yet.</div>
             @endforelse
         </x-card>
     </div>

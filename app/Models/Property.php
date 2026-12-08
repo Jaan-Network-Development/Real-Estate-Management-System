@@ -141,10 +141,10 @@ class Property extends Model
     public function statusColor(): array
     {
         return match ($this->status) {
-            'available' => ['bg' => '#E7F3EC', 'text' => '#157347'],
-            'reserved' => ['bg' => '#FDF3E2', 'text' => '#B4780D'],
-            'sold' => ['bg' => '#F0F2F1', 'text' => '#808B86'],
-            default => ['bg' => '#F0F2F1', 'text' => '#808B86'],
+            'available' => ['bg' => '#ECFCCB', 'text' => '#4D7C0F'],
+            'reserved' => ['bg' => '#FDF3E2', 'text' => '#92580A'],
+            'sold' => ['bg' => '#E2E8F0', 'text' => '#526071'],
+            default => ['bg' => '#E2E8F0', 'text' => '#526071'],
         };
     }
 

@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Inquiry;
+use App\Models\Property;
+use App\Models\Setting;
 use App\Models\User;
 use App\Support\Audit;
 use Closure;
@@ -11,10 +14,12 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -36,9 +41,33 @@ class AppServiceProvider extends ServiceProvider
         $this->configurePasswords();
         $this->configureRateLimits();
         $this->recordAuthenticationEvents();
+        $this->shareShellData();
 
         // Users have no global scope, so route binding must confine them to the agency.
         Route::bind('user', fn (string $id) => User::query()->inCurrentAgency()->findOrFail($id));
+    }
+
+    /**
+     * Figures shown by the admin sidebar and top bar on every screen.
+     */
+    private function shareShellData(): void
+    {
+        View::composer('partials.sidebar', function (ViewContract $view): void {
+            $user = auth()->user();
+
+            $view->with([
+                'brandName' => Setting::get('site_name') ?: config('app.name'),
+                'portfolioValue' => $user->hasPermission('properties.view')
+                    ? (float) Property::query()->whereIn('status', ['available', 'reserved'])->sum('price')
+                    : null,
+            ]);
+        });
+
+        View::composer('partials.topbar', function (ViewContract $view): void {
+            $view->with('unattendedCount', auth()->user()->hasPermission('inquiries.manage')
+                ? Inquiry::query()->where('status', 'unattended')->count()
+                : 0);
+        });
     }
 
     private function configurePasswords(): void

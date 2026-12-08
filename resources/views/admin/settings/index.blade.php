@@ -3,8 +3,7 @@
 @section('title', 'Settings')
 
 @section('content')
-    <x-breadcrumb :items="['Admin', 'Manage', 'Settings']" />
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0 0 24px;">Settings</h1>
+    <x-page-header title="Settings" :crumbs="['Admin', 'Manage', 'Settings']" />
 
     <x-card style="max-width:480px;">
         <form method="POST" action="{{ route('admin.settings.update') }}">
@@ -25,6 +24,11 @@
             <div style="margin-top:16px;">
                 <x-form.label for="timezone">Timezone</x-form.label>
                 <x-form.input name="timezone" :value="$settings['timezone']" />
+            </div>
+
+            <div style="margin-top:16px;">
+                <x-form.label for="annual_sales_target">Annual sales target (LKR, optional)</x-form.label>
+                <x-form.input type="number" min="0" step="1" name="annual_sales_target" :value="$settings['annual_sales_target']" />
             </div>
 
             <div style="margin-top:20px;">

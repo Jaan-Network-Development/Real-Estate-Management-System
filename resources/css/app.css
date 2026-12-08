@@ -27,3 +27,202 @@
 [x-cloak] {
     display: none !important;
 }
+
+@layer components {
+    .glass {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #d3dce6;
+        border-radius: 22px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(14px);
+    }
+
+    .breeze-bg {
+        background: linear-gradient(160deg, #d3e8f7 0%, #e4edf3 45%, #e6f4d2 100%) fixed;
+    }
+
+    /* Sky with two meadow hills, drawn in CSS so no image has to load. */
+    .breeze-hero {
+        color: #fff;
+        border-radius: 24px;
+        text-shadow: 0 1px 2px rgba(3, 54, 90, 0.35);
+        background:
+            radial-gradient(120% 55% at 15% 112%, #4d7c0f 60%, transparent 61%),
+            radial-gradient(110% 50% at 85% 112%, #65a30d 60%, transparent 61%),
+            radial-gradient(30% 25% at 55% 8%, rgba(255, 255, 255, 0.28), transparent 70%),
+            linear-gradient(180deg, #075985, #0284c7 70%, #38a3d1);
+    }
+
+    .breeze-hero .glass {
+        text-shadow: none;
+    }
+
+    .chip {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #94a3b8;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .chip-active {
+        border-color: #111827;
+        background: #111827;
+        color: #fff;
+    }
+
+    .circle-btn {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid #94a3b8;
+        background: #fff;
+    }
+
+    .auth-form input:not([type='checkbox']) {
+        height: 48px;
+        border: 1px solid #76859b;
+        border-radius: 999px;
+        padding-left: 18px;
+        background: #fff;
+        box-shadow: none;
+    }
+
+    .auth-form input.code-input {
+        height: 60px;
+        text-align: center;
+        font-family: ui-monospace, monospace;
+        font-size: 24px !important;
+        letter-spacing: 0.35em;
+    }
+
+    .auth-form form button[type='submit'].inline-flex {
+        justify-content: center;
+        width: 100%;
+        height: 48px;
+        border-radius: 999px;
+        font-size: 14px;
+    }
+
+    .step-dot {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: #111827;
+        color: #bef264;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .pill-action {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 999px;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .glass table thead,
+    .glass table tr:first-child:has(th) {
+        background: #eef2f7;
+    }
+
+    .glass table th {
+        color: #334155;
+        font-weight: 700 !important;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .glass table tbody tr:nth-child(even):not(:has(th)) {
+        background: #f8fafc;
+    }
+
+    .glass table tbody tr:hover {
+        background: #e0f2fe;
+    }
+
+    .tick-bar {
+        display: flex;
+        gap: 2px;
+    }
+
+    .tick-bar span {
+        flex: 1;
+        height: 10px;
+        border-radius: 2px;
+        background: #cbd5e1;
+    }
+
+    .tick-bar span.on {
+        background: var(--ticks);
+    }
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+@media (max-width: 767px) {
+    /* Keep columns readable and let the card scroll sideways instead. */
+    .table-scroll th,
+    .table-scroll td {
+        white-space: nowrap;
+    }
+
+    /* 16px stops iOS from zooming in when a field is focused. Inline styles need !important. */
+    input:not([type='checkbox'], [type='radio']),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    .filter-bar > select {
+        flex: 1 1 140px;
+        width: auto !important;
+    }
+}
+
+/* Field edges must be visible on white cards; views set theirs inline, hence !important. */
+input:not([type='hidden']),
+select,
+textarea {
+    border-color: #76859b !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #0369a1 !important;
+    outline: 2px solid rgba(3, 105, 161, 0.35);
+    outline-offset: 1px;
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+    border-color: #0369a1 !important;
+}
+
+::placeholder {
+    color: #64748b !important;
+    opacity: 1;
+}

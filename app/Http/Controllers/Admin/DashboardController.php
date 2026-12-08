@@ -7,6 +7,7 @@ use App\Models\Booking;
 use App\Models\FacebookPost;
 use App\Models\Inquiry;
 use App\Models\Property;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
@@ -31,12 +32,14 @@ class DashboardController extends Controller
             ? round((($bookingsThisMonth - $bookingsLastMonth) / $bookingsLastMonth) * 100, 1)
             : null;
 
-        $valueSoldTotal = (float) Property::where('status', 'sold')->sum('price');
         $valueSoldThisMonth = (float) Property::where('status', 'sold')->where('sold_at', '>=', $thisMonthStart)->sum('price');
         $valueSoldLastMonth = (float) Property::where('status', 'sold')->whereBetween('sold_at', [$lastMonthStart, $lastMonthEnd])->sum('price');
         $valueSoldDelta = $valueSoldLastMonth > 0
             ? round((($valueSoldThisMonth - $valueSoldLastMonth) / $valueSoldLastMonth) * 100, 1)
             : null;
+
+        $valueSoldThisYear = (float) Property::where('status', 'sold')->where('sold_at', '>=', $now->copy()->startOfYear())->sum('price');
+        $annualTarget = (float) Setting::get('annual_sales_target');
 
         $activeInquiries = Inquiry::whereIn('status', ['new', 'unattended'])->count();
         $unattendedInquiries = Inquiry::where('status', 'unattended')->count();
@@ -77,12 +80,12 @@ class DashboardController extends Controller
                 'at' => $p->created_at,
             ]))
             ->merge(Booking::with(['customer'])->where('status', 'confirmed')->latest('updated_at')->take(2)->get()->map(fn (Booking $b) => [
-                'color' => '#1D6FA5',
+                'color' => '#155E8F',
                 'text' => '<strong>'.e($b->customer->name).'</strong> confirmed a booking',
                 'at' => $b->updated_at,
             ]))
             ->merge(FacebookPost::with('property')->where('status', 'published')->latest('published_at')->take(2)->get()->map(fn (FacebookPost $f) => [
-                'color' => '#1D6FA5',
+                'color' => '#155E8F',
                 'text' => 'Facebook post published for <strong>'.e($f->property->title ?? 'a listing').'</strong>',
                 'at' => $f->published_at,
             ]))
@@ -98,7 +101,9 @@ class DashboardController extends Controller
             'bookingsThisMonth' => $bookingsThisMonth,
             'bookingsLastMonth' => $bookingsLastMonth,
             'bookingsDelta' => $bookingsDelta,
-            'valueSoldTotal' => $valueSoldTotal,
+            'valueSoldThisYear' => $valueSoldThisYear,
+            'annualTarget' => $annualTarget,
+            'targetPct' => $annualTarget > 0 ? round($valueSoldThisYear / $annualTarget * 100, 1) : null,
             'valueSoldDelta' => $valueSoldDelta,
             'activeInquiries' => $activeInquiries,
             'unattendedInquiries' => $unattendedInquiries,

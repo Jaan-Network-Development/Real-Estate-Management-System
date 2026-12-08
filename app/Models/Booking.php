@@ -54,11 +54,11 @@ class Booking extends Model
     {
         return match ($this->status) {
             'confirmed' => ['bg' => '#E7F3EC', 'text' => '#157347'],
-            'pending' => ['bg' => '#FDF3E2', 'text' => '#B4780D'],
+            'pending' => ['bg' => '#FDF3E2', 'text' => '#92580A'],
             'cancelled' => ['bg' => '#FDECEA', 'text' => '#B42318'],
-            'completed' => ['bg' => '#F0F2F1', 'text' => '#808B86'],
+            'completed' => ['bg' => '#E2E8F0', 'text' => '#526071'],
             'noshow' => ['bg' => '#FDECEA', 'text' => '#B42318'],
-            default => ['bg' => '#F0F2F1', 'text' => '#808B86'],
+            default => ['bg' => '#E2E8F0', 'text' => '#526071'],
         };
     }
 
