@@ -59,7 +59,7 @@ CSV import and photo upload limits (V5). Append-only audit log of sign-ins, deni
 | 3.4.3 CSP | `unsafe-eval` (Alpine.js) and inline styles allowed. |
 | 3.3.1 / 3.3.3 | Set `SESSION_COOKIE=__Host-...` in production. |
 | 5.4.3 | Uploads are not virus scanned; images are re-encoded, CSV is parsed and not stored. |
-| 7.4.3, 7.5.2 | Users cannot yet list and end their own sessions. |
+| 7.4.3, 7.5.2 | Users can list their sessions and end all others after re-entering their password; not one at a time. |
 | 16.4 | Audit log is append-only in the application only. Ship it to a separate system and revoke UPDATE/DELETE in the database. |
 | 6.3.7 | No email notice when sign-in details change (Level 3). |
 

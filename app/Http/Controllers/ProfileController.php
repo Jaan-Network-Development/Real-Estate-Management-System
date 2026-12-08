@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\User;
+use App\Support\Audit;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -19,6 +21,10 @@ class ProfileController extends Controller
     {
         return view('profile.edit', [
             'user' => $request->user(),
+            'sessions' => DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $request->user()->id)
+                ->orderByDesc('last_activity')
+                ->get(['id', 'ip_address', 'user_agent', 'last_activity']),
         ]);
     }
 
@@ -36,6 +42,23 @@ class ProfileController extends Controller
         $request->user()->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+
+    /**
+     * End every session of the signed-in user except this one.
+     */
+    public function destroyOtherSessions(Request $request): RedirectResponse
+    {
+        $request->validateWithBag('sessions', ['password' => ['required', 'current_password']]);
+
+        DB::table(config('session.table', 'sessions'))
+            ->where('user_id', $request->user()->id)
+            ->where('id', '!=', $request->session()->getId())
+            ->delete();
+
+        Audit::log('auth.other_sessions_ended');
+
+        return Redirect::route('profile.edit')->with('status', 'sessions-ended');
     }
 
     /**

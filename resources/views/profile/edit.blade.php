@@ -16,6 +16,9 @@
             @include('profile.partials.mfa-form')
         </div>
         <div class="glass p-5 lg:p-6">
+            @include('profile.partials.sessions-form')
+        </div>
+        <div class="glass p-5 lg:p-6">
             @include('profile.partials.delete-user-form')
         </div>
     </div>

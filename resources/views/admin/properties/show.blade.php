@@ -16,9 +16,39 @@
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">
         <div style="display:flex;flex-direction:column;gap:16px;">
             <x-card>
-                <div style="height:220px;border-radius:10px;background:repeating-linear-gradient(45deg,#E2E8F0,#E2E8F0 10px,#D3DCE6 10px,#D3DCE6 20px);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
-                    <span style="font-family:monospace;font-size:12px;color:#526071;background:#FFFFFF;padding:4px 8px;border-radius:4px;">photo: {{ strtolower($property->type) }}</span>
-                </div>
+                @php $photos = $property->images->whereNotNull('path'); @endphp
+                @if($photos->isNotEmpty())
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" style="margin-bottom:16px;">
+                        @foreach($photos as $photo)
+                            <div>
+                                <a href="{{ route('admin.properties.photos.show', [$property, $photo]) }}" target="_blank">
+                                    <img src="{{ route('admin.properties.photos.show', [$property, $photo]) }}" alt="{{ $property->title }} photo {{ $loop->iteration }}" style="width:100%;height:140px;object-fit:cover;border-radius:10px;">
+                                </a>
+                                @if(auth()->user()->hasPermission('properties.manage'))
+                                    <form method="POST" action="{{ route('admin.properties.photos.destroy', [$property, $photo]) }}" data-confirm="Remove this photo?">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" style="font-size:12px;color:#B42318;">Remove</button>
+                                    </form>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div style="font-size:13px;color:#526071;margin-bottom:16px;">No photos yet.</div>
+                @endif
+
+                @if(auth()->user()->hasPermission('properties.manage'))
+                    <form method="POST" action="{{ route('admin.properties.photos.store', $property) }}" enctype="multipart/form-data" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;">
+                        @csrf
+                        <input type="file" name="photos[]" accept="image/jpeg,image/png" multiple required aria-label="Property photos" style="font-size:13px;">
+                        <x-button variant="secondary" type="submit">Upload Photos</x-button>
+                        <span style="font-size:12px;color:#526071;">JPG or PNG, 5 MB each, up to 10.</span>
+                        @foreach($errors->get('photos*') as $messages)
+                            <span style="font-size:12px;color:#B42318;">{{ collect($messages)->first() }}</span>
+                        @endforeach
+                    </form>
+                @endif
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" style="margin-bottom:16px;">
                     <div>

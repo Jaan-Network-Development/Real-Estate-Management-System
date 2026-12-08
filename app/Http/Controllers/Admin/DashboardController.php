@@ -26,8 +26,8 @@ class DashboardController extends Controller
         $lastMonthStart = $now->copy()->subMonthNoOverflow()->startOfMonth();
         $lastMonthEnd = $now->copy()->subMonthNoOverflow()->endOfMonth();
 
-        $bookingsThisMonth = Booking::where('scheduled_at', '>=', $thisMonthStart)->count();
-        $bookingsLastMonth = Booking::whereBetween('scheduled_at', [$lastMonthStart, $lastMonthEnd])->count();
+        $bookingsThisMonth = Booking::where('status', '!=', 'cancelled')->whereBetween('scheduled_at', [$thisMonthStart, $now->copy()->endOfMonth()])->count();
+        $bookingsLastMonth = Booking::where('status', '!=', 'cancelled')->whereBetween('scheduled_at', [$lastMonthStart, $lastMonthEnd])->count();
         $bookingsDelta = $bookingsLastMonth > 0
             ? round((($bookingsThisMonth - $bookingsLastMonth) / $bookingsLastMonth) * 100, 1)
             : null;
@@ -49,7 +49,7 @@ class DashboardController extends Controller
 
             return [
                 'label' => $month->format('M'),
-                'bookings' => Booking::whereYear('scheduled_at', $month->year)->whereMonth('scheduled_at', $month->month)->count(),
+                'bookings' => Booking::where('status', '!=', 'cancelled')->whereYear('scheduled_at', $month->year)->whereMonth('scheduled_at', $month->month)->count(),
                 'value_sold' => (float) Property::where('status', 'sold')->whereYear('sold_at', $month->year)->whereMonth('sold_at', $month->month)->sum('price'),
             ];
         });
@@ -71,7 +71,7 @@ class DashboardController extends Controller
             ->values();
         $maxAgentValue = max(1, $topAgents->max('value_closed'));
 
-        $newProperties = Property::with('location')->latest('listed_date')->take(4)->get();
+        $newProperties = Property::with(['location', 'images'])->latest('listed_date')->take(4)->get();
 
         $activity = collect()
             ->merge(Property::with('agent')->latest('created_at')->take(2)->get()->map(fn (Property $p) => [

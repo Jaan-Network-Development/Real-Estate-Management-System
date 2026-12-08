@@ -5,6 +5,30 @@
 @section('content')
     <x-page-header title="Inquiries Pipeline" :crumbs="['Admin', 'Sales', 'Inquiries Pipeline']" />
 
+    <details class="glass p-4" style="margin-bottom:16px;" @if($errors->any()) open @endif>
+        <summary style="cursor:pointer;font-size:14px;font-weight:600;">+ Add inquiry</summary>
+        <form method="POST" action="{{ route('admin.inquiries.store') }}" class="grid grid-cols-1 gap-4 sm:grid-cols-3" style="margin-top:16px;">
+            @csrf
+            <div>
+                <x-form.label for="name">Name</x-form.label>
+                <x-form.input name="name" required />
+            </div>
+            <div>
+                <x-form.label for="contact">Phone or email</x-form.label>
+                <x-form.input name="contact" required />
+            </div>
+            <div>
+                <x-form.label for="property_id">Property</x-form.label>
+                <x-form.select name="property_id" placeholder="— None —" :options="$properties->mapWithKeys(fn ($p) => [$p->id => $p->reference_code.' · '.$p->title])" />
+            </div>
+            <div class="sm:col-span-3">
+                <x-form.label for="message">Message</x-form.label>
+                <x-form.textarea name="message" :rows="3"></x-form.textarea>
+            </div>
+            <div><x-button variant="primary" type="submit">Add Inquiry</x-button></div>
+        </form>
+    </details>
+
     @php
         $tabs = ['all' => 'All', 'new' => 'New', 'unattended' => 'Unattended', 'attended' => 'Attended'];
     @endphp

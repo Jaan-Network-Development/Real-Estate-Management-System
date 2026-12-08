@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 #[Hidden(['owner_name', 'owner_phone', 'owner_address'])]
 #[Fillable([
@@ -24,6 +25,23 @@ class Property extends Model
 {
     /** @use HasFactory<PropertyFactory> */
     use Auditable, BelongsToAgency, HasFactory;
+
+    protected static function booted(): void
+    {
+        static::deleted(fn (Property $property) => Storage::disk('local')->deleteDirectory($property->photoDirectory()));
+    }
+
+    public function photoDirectory(): string
+    {
+        return "property-photos/{$this->agency_id}/{$this->id}";
+    }
+
+    public function coverUrl(): ?string
+    {
+        $cover = $this->images->first(fn (PropertyImage $image) => $image->path !== null);
+
+        return $cover ? route('admin.properties.photos.show', [$this, $cover]) : null;
+    }
 
     /**
      * @return array<string, string>

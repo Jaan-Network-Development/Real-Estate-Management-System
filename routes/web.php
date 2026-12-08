@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\MonthEndReportController;
 use App\Http\Controllers\Admin\PropertyController;
+use App\Http\Controllers\Admin\PropertyImageController;
 use App\Http\Controllers\Admin\PropertyImportController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RolePermissionController;
@@ -32,6 +33,7 @@ Route::middleware(['auth', 'throttle:app'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::delete('/profile/sessions', [ProfileController::class, 'destroyOtherSessions'])->middleware('throttle:6,1')->name('profile.sessions.destroy');
 });
 
 Route::middleware(['auth', 'throttle:app', 'role:super_admin'])->prefix('platform')->name('platform.')->group(function () {
@@ -64,6 +66,11 @@ Route::middleware(['auth', 'throttle:app', 'agency'])->prefix('admin')->name('ad
     Route::middleware('permission:properties.manage')->group(function () {
         Route::get('/properties/import', [PropertyImportController::class, 'create'])->name('properties.import');
         Route::post('/properties/import', [PropertyImportController::class, 'store'])->middleware('throttle:5,1')->name('properties.import.store');
+    });
+    Route::get('/properties/{property}/photos/{image}', [PropertyImageController::class, 'show'])->scopeBindings()->middleware('permission:properties.view')->name('properties.photos.show');
+    Route::middleware('permission:properties.manage')->scopeBindings()->group(function () {
+        Route::post('/properties/{property}/photos', [PropertyImageController::class, 'store'])->middleware('throttle:20,1')->name('properties.photos.store');
+        Route::delete('/properties/{property}/photos/{image}', [PropertyImageController::class, 'destroy'])->name('properties.photos.destroy');
     });
     Route::resource('properties', PropertyController::class)
         ->middlewareFor(['index', 'show'], 'permission:properties.view')
@@ -100,6 +107,7 @@ Route::middleware(['auth', 'throttle:app', 'agency'])->prefix('admin')->name('ad
 
     Route::middleware('permission:inquiries.manage')->group(function () {
         Route::get('/inquiries', [InquiryController::class, 'index'])->name('inquiries.index');
+        Route::post('/inquiries', [InquiryController::class, 'store'])->name('inquiries.store');
         Route::post('/inquiries/{inquiry}/status', [InquiryController::class, 'updateStatus'])->name('inquiries.status');
     });
 

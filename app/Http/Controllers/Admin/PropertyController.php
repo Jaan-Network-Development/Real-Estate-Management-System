@@ -22,7 +22,7 @@ class PropertyController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Property::query()->with(['location', 'agent']);
+        $query = Property::query()->with(['location', 'agent', 'images']);
 
         if ($search = $request->string('q')->trim()->value()) {
             $query->where(function ($q) use ($search) {
