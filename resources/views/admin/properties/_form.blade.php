@@ -7,12 +7,12 @@
     <x-card>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div style="grid-column:1 / -1;">
-                <x-form.label for="title">Title</x-form.label>
+                <x-form.label for="title" required>Title</x-form.label>
                 <x-form.input name="title" :value="$property->title" required />
             </div>
 
             <div>
-                <x-form.label for="type">Type</x-form.label>
+                <x-form.label for="type" required>Type</x-form.label>
                 <x-form.select name="type" :value="$property->type" :options="['house' => 'House', 'land' => 'Land', 'apartment' => 'Apartment', 'condominium' => 'Condominium', 'villa' => 'Villa', 'commercial' => 'Commercial']" />
             </div>
 
@@ -22,12 +22,12 @@
             </div>
 
             <div>
-                <x-form.label for="size_value">Size</x-form.label>
+                <x-form.label for="size_value" required>Size</x-form.label>
                 <x-form.input type="number" step="0.01" name="size_value" :value="$property->size_value" />
             </div>
 
             <div>
-                <x-form.label for="size_unit">Size unit</x-form.label>
+                <x-form.label for="size_unit" required>Size unit</x-form.label>
                 <x-form.select name="size_unit" :value="$property->size_unit" :options="['perches' => 'Perches', 'sqft' => 'Sq.ft']" />
             </div>
 
@@ -75,11 +75,11 @@
 
     <div style="display:flex;flex-direction:column;gap:16px;">
         <x-card>
-            <x-form.label for="status">Status</x-form.label>
+            <x-form.label for="status" required>Status</x-form.label>
             <x-form.select name="status" :value="$property->status ?: 'draft'" :options="['draft' => 'Draft', 'available' => 'Available', 'reserved' => 'Reserved', 'sold' => 'Sold']" />
 
             <div style="margin-top:16px;">
-                <x-form.label for="price">Price (LKR)</x-form.label>
+                <x-form.label for="price" required>Price (LKR)</x-form.label>
                 <x-form.input type="number" step="0.01" name="price" :value="$property->price" />
             </div>
 
@@ -89,7 +89,7 @@
             </div>
 
             <div style="margin-top:16px;">
-                <x-form.label for="listed_date">Listed date</x-form.label>
+                <x-form.label for="listed_date" required>Listed date</x-form.label>
                 <x-form.input type="date" name="listed_date" :value="optional($property->listed_date)->format('Y-m-d') ?? now()->format('Y-m-d')" />
             </div>
         </x-card>

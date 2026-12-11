@@ -13,7 +13,7 @@
 
         <form method="POST" action="{{ route('admin.properties.import.store') }}" enctype="multipart/form-data">
             @csrf
-            <x-form.label for="csv">CSV file</x-form.label>
+            <x-form.label for="csv" required>CSV file</x-form.label>
             <input type="file" name="csv" id="csv" accept=".csv,text/csv" style="width:100%;font-size:13px;">
             @error('csv')
                 <div style="color:#B42318;font-size:12px;margin-top:4px;">{{ $message }}</div>

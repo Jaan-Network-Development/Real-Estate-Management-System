@@ -10,11 +10,11 @@
         <form method="POST" action="{{ route('admin.inquiries.store') }}" class="grid grid-cols-1 gap-4 sm:grid-cols-3" style="margin-top:16px;">
             @csrf
             <div>
-                <x-form.label for="name">Name</x-form.label>
+                <x-form.label for="name" required>Name</x-form.label>
                 <x-form.input name="name" required />
             </div>
             <div>
-                <x-form.label for="contact">Phone or email</x-form.label>
+                <x-form.label for="contact" required>Phone or email</x-form.label>
                 <x-form.input name="contact" required />
             </div>
             <div>

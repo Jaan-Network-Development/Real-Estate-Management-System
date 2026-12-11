@@ -14,7 +14,7 @@
         @method('PUT')
 
         <x-card style="max-width:640px;">
-            <x-form.label for="property_id">Property</x-form.label>
+            <x-form.label for="property_id" required>Property</x-form.label>
             <x-form.select name="property_id" :value="$booking->property_id" :options="$properties->pluck('title', 'id')" />
 
             <div style="margin-top:16px;">
@@ -23,17 +23,17 @@
             </div>
 
             <div style="margin-top:16px;">
-                <x-form.label for="scheduled_at">Date &amp; time</x-form.label>
+                <x-form.label for="scheduled_at" required>Date &amp; time</x-form.label>
                 <x-form.input type="datetime-local" name="scheduled_at" :value="$booking->scheduled_at->format('Y-m-d\TH:i')" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" style="margin-top:16px;">
                 <div>
-                    <x-form.label for="channel">Channel</x-form.label>
+                    <x-form.label for="channel" required>Channel</x-form.label>
                     <x-form.select name="channel" :value="$booking->channel" :options="['app' => 'App', 'portal' => 'Portal', 'phone' => 'Phone']" />
                 </div>
                 <div>
-                    <x-form.label for="status">Status</x-form.label>
+                    <x-form.label for="status" required>Status</x-form.label>
                     <x-form.select name="status" :value="$booking->status" :options="['pending' => 'Pending', 'confirmed' => 'Confirmed', 'completed' => 'Completed', 'cancelled' => 'Cancelled', 'noshow' => 'No-show']" />
                 </div>
             </div>

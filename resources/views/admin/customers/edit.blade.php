@@ -10,11 +10,11 @@
             <form method="POST" action="{{ route('admin.customers.update', $customer) }}">
                 @csrf
                 @method('PUT')
-                <x-form.label for="name">Name</x-form.label>
+                <x-form.label for="name" required>Name</x-form.label>
                 <x-form.input name="name" :value="$customer->name" required />
 
                 <div style="margin-top:16px;">
-                    <x-form.label for="phone">Phone</x-form.label>
+                    <x-form.label for="phone" required>Phone</x-form.label>
                     <x-form.input name="phone" :value="$customer->phone" required />
                 </div>
 

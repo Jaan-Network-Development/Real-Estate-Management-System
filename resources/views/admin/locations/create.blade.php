@@ -8,7 +8,7 @@
     <x-card style="max-width:480px;">
         <form method="POST" action="{{ route('admin.locations.store') }}">
             @csrf
-            <x-form.label for="name">Name</x-form.label>
+            <x-form.label for="name" required>Name</x-form.label>
             <x-form.input name="name" :value="$location->name" required />
 
             <div style="margin-top:20px;display:flex;gap:10px;">

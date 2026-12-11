@@ -9,7 +9,7 @@
         <form method="POST" action="{{ route('admin.locations.update', $location) }}">
             @csrf
             @method('PUT')
-            <x-form.label for="name">Name</x-form.label>
+            <x-form.label for="name" required>Name</x-form.label>
             <x-form.input name="name" :value="$location->name" required />
 
             <div style="margin-top:20px;display:flex;gap:10px;">

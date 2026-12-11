@@ -24,19 +24,19 @@
         <form method="POST" action="{{ route('admin.finance.store') }}" class="grid grid-cols-1 gap-4 sm:grid-cols-3" style="margin-top:16px;">
             @csrf
             <div>
-                <x-form.label for="type">Type</x-form.label>
+                <x-form.label for="type" required>Type</x-form.label>
                 <x-form.select name="type" :options="\App\Models\FinanceEntry::TYPES" />
             </div>
             <div>
-                <x-form.label for="amount">Amount (LKR)</x-form.label>
+                <x-form.label for="amount" required>Amount (LKR)</x-form.label>
                 <x-form.input type="number" step="0.01" min="0.01" name="amount" required />
             </div>
             <div>
-                <x-form.label for="entry_date">Date</x-form.label>
+                <x-form.label for="entry_date" required>Date</x-form.label>
                 <x-form.input type="date" name="entry_date" :value="now()->format('Y-m-d')" required />
             </div>
             <div class="sm:col-span-3">
-                <x-form.label for="description">Description</x-form.label>
+                <x-form.label for="description" required>Description</x-form.label>
                 <x-form.input name="description" required />
             </div>
             <div>

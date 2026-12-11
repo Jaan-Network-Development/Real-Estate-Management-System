@@ -1,20 +1,20 @@
 @php $isEdit = $user->exists; @endphp
-<x-form.label for="name">Name</x-form.label>
+<x-form.label for="name" required>Name</x-form.label>
 <x-form.input name="name" :value="$user->name" required />
 
 <div style="margin-top:16px;">
-    <x-form.label for="email">Email</x-form.label>
+    <x-form.label for="email" required>Email</x-form.label>
     <x-form.input type="email" name="email" :value="$user->email" required />
 </div>
 
 <div style="margin-top:16px;">
-    <x-form.label for="password">Password {{ $isEdit ? '(leave blank to keep current)' : '' }}</x-form.label>
+    <x-form.label for="password" :required="! $isEdit">Password {{ $isEdit ? '(leave blank to keep current)' : '' }}</x-form.label>
     <x-form.input type="password" name="password" />
 </div>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" style="margin-top:16px;">
     <div>
-        <x-form.label for="role">Role</x-form.label>
+        <x-form.label for="role" required>Role</x-form.label>
         <x-form.select name="role" :value="$user->role ?: 'agent'" :options="['agent' => 'Agent', 'admin' => 'Admin']" />
     </div>
     <div>

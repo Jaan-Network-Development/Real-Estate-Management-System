@@ -19,12 +19,12 @@
                         @csrf
                         @foreach(['name' => 'Your name', 'contact' => 'Phone or email', 'reference' => 'Property reference (optional)'] as $field => $label)
                             <div>
-                                <x-form.label :for="$field">{{ $label }}</x-form.label>
+                                <x-form.label :for="$field" :required="$field !== 'reference'">{{ $label }}</x-form.label>
                                 <x-form.input :name="$field" />
                             </div>
                         @endforeach
                         <div>
-                            <x-form.label for="message">Message</x-form.label>
+                            <x-form.label for="message" required>Message</x-form.label>
                             <x-form.textarea name="message" :rows="4"></x-form.textarea>
                         </div>
                         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">

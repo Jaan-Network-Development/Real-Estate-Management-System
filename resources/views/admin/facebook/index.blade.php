@@ -33,7 +33,7 @@
 
                 <div style="margin-top:16px;">
                     <div style="display:flex;justify-content:space-between;">
-                        <x-form.label for="caption">Caption</x-form.label>
+                        <x-form.label for="caption" required>Caption</x-form.label>
                         <span style="font-size:12px;color:#526071;" x-text="caption.length + ' / 500'"></span>
                     </div>
                     <x-form.textarea name="caption" :rows="5" maxlength="500" x-model="caption" required />

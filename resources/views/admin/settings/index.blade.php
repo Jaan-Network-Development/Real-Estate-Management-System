@@ -8,21 +8,21 @@
     <x-card style="max-width:480px;">
         <form method="POST" action="{{ route('admin.settings.update') }}">
             @csrf
-            <x-form.label for="site_name">Site name</x-form.label>
+            <x-form.label for="site_name" required>Site name</x-form.label>
             <x-form.input name="site_name" :value="$settings['site_name']" />
 
             <div style="margin-top:16px;">
-                <x-form.label for="currency">Currency</x-form.label>
+                <x-form.label for="currency" required>Currency</x-form.label>
                 <x-form.input name="currency" :value="$settings['currency']" />
             </div>
 
             <div style="margin-top:16px;">
-                <x-form.label for="contact_email">Contact email</x-form.label>
+                <x-form.label for="contact_email" required>Contact email</x-form.label>
                 <x-form.input type="email" name="contact_email" :value="$settings['contact_email']" />
             </div>
 
             <div style="margin-top:16px;">
-                <x-form.label for="timezone">Timezone</x-form.label>
+                <x-form.label for="timezone" required>Timezone</x-form.label>
                 <x-form.input name="timezone" :value="$settings['timezone']" />
             </div>
 
