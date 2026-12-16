@@ -47,7 +47,8 @@ class CompletionFeaturesTest extends TestCase
         $this->assertSame([1600, 800], array_slice(getimagesizefromstring(Storage::disk('local')->get($image->path)), 0, 2));
         $this->get($url)->assertOk();
         $this->get("/admin/properties/{$property->id}")->assertOk()->assertSee($url);
-        $this->get('/admin/properties?view=grid')->assertOk()->assertSee($url);
+        $this->get('/admin/properties')->assertOk()->assertViewHas('view', 'grid')->assertSee($url);
+        $this->get('/admin/properties?view=table')->assertOk()->assertViewHas('view', 'table');
 
         $other = Property::factory()->create();
         $this->get("/admin/properties/{$other->id}/photos/{$image->id}")->assertNotFound();

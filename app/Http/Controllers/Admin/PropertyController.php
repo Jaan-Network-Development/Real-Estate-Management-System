@@ -53,7 +53,7 @@ class PropertyController extends Controller
             $query->where('price', '<=', $maxPrice);
         }
 
-        $view = $request->string('view')->value() === 'grid' ? 'grid' : 'table';
+        $view = $request->string('view')->value() === 'table' ? 'table' : 'grid';
 
         // Counted before the status filter so every chip shows what it would lead to.
         $statusCounts = (clone $query)->toBase()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
