@@ -52,8 +52,9 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" style="margin-bottom:16px;">
                     <div>
-                        <div style="font-size:11px;color:#526071;text-transform:uppercase;letter-spacing:0.04em;">Price</div>
+                        <div style="font-size:11px;color:#526071;text-transform:uppercase;letter-spacing:0.04em;">Price{{ $property->negotiable ? ' (negotiable)' : '' }}</div>
                         <div class="num" style="font-size:16px;font-weight:600;margin-top:2px;">{{ $property->fullPrice() }}</div>
+                        @if($property->rental_price)<div style="font-size:12px;color:#526071;">Rent: LKR {{ number_format($property->rental_price) }} / month</div>@endif
                     </div>
                     <div>
                         <div style="font-size:11px;color:#526071;text-transform:uppercase;letter-spacing:0.04em;">Type</div>
@@ -68,6 +69,10 @@
                         <div style="font-size:16px;font-weight:600;margin-top:2px;">{{ $property->listed_date->format('j M Y') }}</div>
                     </div>
                 </div>
+
+                @if($property->address)
+                    <div style="font-size:13px;color:#334155;margin-bottom:8px;">{{ $property->address }}</div>
+                @endif
 
                 @if($property->metaLabel())
                     <div style="font-size:13px;color:#334155;margin-bottom:16px;">{{ $property->metaLabel() }}</div>
@@ -110,6 +115,18 @@
                 @else
                     <div style="color:#526071;font-size:13px;">Unassigned</div>
                 @endif
+            </x-card>
+
+            <x-card>
+                <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Status history</div>
+                @forelse($property->statusHistory as $change)
+                    <div style="font-size:12px;color:#334155;padding:6px 0;border-bottom:1px solid #D3DCE6;">
+                        {{ $change->from_status ? (\App\Models\Property::STATUSES[$change->from_status] ?? $change->from_status).' → ' : 'Created as ' }}<b>{{ \App\Models\Property::STATUSES[$change->to_status] ?? $change->to_status }}</b>
+                        <div style="color:#526071;">{{ $change->user?->name ?? 'System' }} · {{ $change->created_at?->format('j M Y, H:i') }}</div>
+                    </div>
+                @empty
+                    <div style="color:#526071;font-size:13px;">No history yet.</div>
+                @endforelse
             </x-card>
 
             <x-card>

@@ -23,6 +23,8 @@
                     <x-form.input type="email" name="email" :value="$customer->email" />
                 </div>
 
+                @include('admin.customers._lead_fields')
+
                 <div style="margin-top:20px;display:flex;gap:10px;">
                     <x-button variant="primary" type="submit">Save Changes</x-button>
                     <x-button variant="secondary" tag="a" href="{{ route('admin.customers.index') }}">Cancel</x-button>
@@ -31,7 +33,20 @@
         </x-card>
 
         <x-card>
-            <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Booking history</div>
+            <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Interaction history</div>
+            <form method="POST" action="{{ route('admin.customers.notes', $customer) }}" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                @csrf
+                <div style="width:140px;"><x-form.select name="kind" :options="\App\Models\CustomerNote::KINDS" /></div>
+                <div style="flex:1;min-width:160px;"><x-form.input name="body" placeholder="What was discussed?" required /></div>
+                <x-button variant="secondary" type="submit">Add</x-button>
+            </form>
+            @foreach($customer->notes()->with('user')->latest()->take(20)->get() as $note)
+                <div style="padding:8px 0;border-bottom:1px solid #D3DCE6;font-size:13px;">
+                    <b>{{ \App\Models\CustomerNote::KINDS[$note->kind] ?? $note->kind }}</b> · {{ $note->body }}
+                    <div style="font-size:12px;color:#526071;">{{ $note->user?->name ?? 'System' }} · {{ $note->created_at->format('j M Y, H:i') }}</div>
+                </div>
+            @endforeach
+            <div style="font-size:15px;font-weight:600;margin:20px 0 12px;">Booking history</div>
             @forelse($customer->bookings as $booking)
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #D3DCE6;">
                     <div>

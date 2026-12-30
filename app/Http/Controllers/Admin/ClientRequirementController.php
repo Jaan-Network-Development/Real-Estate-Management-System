@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\CallLog;
 use App\Models\Customer;
+use App\Models\CustomerNote;
 use App\Support\Tenancy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,5 +44,17 @@ class ClientRequirementController extends Controller
         CallLog::create([...$data, 'customer_id' => $customer->id, 'user_id' => $request->user()->id, 'called_at' => now()]);
 
         return back()->with('success', 'Call logged.');
+    }
+
+    public function storeNote(Request $request, Customer $customer): RedirectResponse
+    {
+        $data = $request->validate([
+            'kind' => ['required', Rule::in(array_keys(CustomerNote::KINDS))],
+            'body' => ['required', 'string', 'max:2000'],
+        ]);
+
+        CustomerNote::create([...$data, 'customer_id' => $customer->id, 'user_id' => $request->user()->id]);
+
+        return back()->with('success', 'Note added.');
     }
 }

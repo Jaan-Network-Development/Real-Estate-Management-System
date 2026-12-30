@@ -8,13 +8,25 @@ use Database\Factories\CustomerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'email', 'phone', 'requirements'])]
+#[Fillable(['name', 'email', 'phone', 'requirements', 'source', 'preferred_contact', 'lead_status', 'assigned_to', 'follow_up_on'])]
 class Customer extends Model
 {
     /** @use HasFactory<CustomerFactory> */
     use Auditable, BelongsToAgency, HasFactory;
+
+    public const LEAD_STATUSES = [
+        'new' => 'New',
+        'contacted' => 'Contacted',
+        'viewing' => 'Viewing arranged',
+        'negotiating' => 'Negotiating',
+        'won' => 'Won',
+        'lost' => 'Lost',
+    ];
+
+    public const CONTACT_METHODS = ['phone' => 'Phone call', 'whatsapp' => 'WhatsApp', 'email' => 'Email', 'sms' => 'SMS'];
 
     public const FEATURES = [
         'garden' => 'Garden',
@@ -29,7 +41,7 @@ class Customer extends Model
      */
     protected function casts(): array
     {
-        return ['requirements' => 'array'];
+        return ['requirements' => 'array', 'follow_up_on' => 'date'];
     }
 
     /**
@@ -38,6 +50,27 @@ class Customer extends Model
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function assignee(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    /**
+     * @return HasMany<CustomerNote, $this>
+     */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(CustomerNote::class);
+    }
+
+    public function followUpIsDue(): bool
+    {
+        return ! in_array($this->lead_status, ['won', 'lost'], true) && $this->follow_up_on !== null && ! $this->follow_up_on->isAfter(today());
     }
 
     public function initials(): string

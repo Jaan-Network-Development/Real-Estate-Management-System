@@ -20,14 +20,36 @@ use Illuminate\Support\Facades\Storage;
     'price', 'status', 'bedrooms', 'bathrooms', 'agent_id', 'listed_date',
     'sold_at', 'description', 'cover_image',
     'listing_type', 'owner_name', 'owner_phone', 'owner_address', 'map_url',
+    'rental_price', 'negotiable', 'address',
 ])]
 class Property extends Model
 {
     /** @use HasFactory<PropertyFactory> */
     use Auditable, BelongsToAgency, HasFactory;
 
+    /** The listing workflow, in the order a property normally moves through it. */
+    public const STATUSES = [
+        'draft' => 'Draft',
+        'available' => 'Available',
+        'reserved' => 'Reserved',
+        'negotiation' => 'Under Negotiation',
+        'sold' => 'Sold',
+        'rented' => 'Rented',
+        'withdrawn' => 'Withdrawn',
+    ];
+
+    /** Statuses that mean the deal is done; the date it happened is kept in `sold_at`. */
+    public const CLOSED = ['sold', 'rented'];
+
     protected static function booted(): void
     {
+        static::created(fn (Property $property) => $property->recordStatusChange(null, $property->status));
+        static::updated(function (Property $property): void {
+            if ($property->wasChanged('status')) {
+                $property->recordStatusChange($property->getOriginal('status'), $property->status);
+            }
+        });
+
         static::deleted(fn (Property $property) => Storage::disk('local')->deleteDirectory($property->photoDirectory()));
     }
 
@@ -51,9 +73,36 @@ class Property extends Model
         return [
             'size_value' => 'decimal:2',
             'price' => 'decimal:2',
+            'rental_price' => 'decimal:2',
+            'negotiable' => 'boolean',
             'listed_date' => 'date',
             'sold_at' => 'date',
         ];
+    }
+
+    public function recordStatusChange(?string $from, string $to): void
+    {
+        PropertyStatusChange::create([
+            'agency_id' => $this->agency_id,
+            'property_id' => $this->id,
+            'user_id' => auth()->id(),
+            'from_status' => $from,
+            'to_status' => $to,
+            'created_at' => now(),
+        ]);
+    }
+
+    /**
+     * @return HasMany<PropertyStatusChange, $this>
+     */
+    public function statusHistory(): HasMany
+    {
+        return $this->hasMany(PropertyStatusChange::class)->latest('created_at')->latest('id');
+    }
+
+    public function statusLabel(): string
+    {
+        return self::STATUSES[$this->status] ?? ucfirst((string) $this->status);
     }
 
     /**
@@ -162,6 +211,9 @@ class Property extends Model
             'available' => ['bg' => '#ECFCCB', 'text' => '#4D7C0F'],
             'reserved' => ['bg' => '#FDF3E2', 'text' => '#92580A'],
             'sold' => ['bg' => '#E2E8F0', 'text' => '#526071'],
+            'negotiation' => ['bg' => '#E0F2FE', 'text' => '#0369A1'],
+            'rented' => ['bg' => '#E0E7FF', 'text' => '#3730A3'],
+            'withdrawn' => ['bg' => '#FDECEA', 'text' => '#B42318'],
             default => ['bg' => '#E2E8F0', 'text' => '#526071'],
         };
     }

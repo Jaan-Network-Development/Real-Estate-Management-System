@@ -20,6 +20,8 @@
                 <x-form.label for="email">Email (optional)</x-form.label>
                 <x-form.input type="email" name="email" :value="$customer->email" />
             </div>
+                @include('admin.customers._lead_fields')
+
 
             <div style="margin-top:20px;display:flex;gap:10px;">
                 <x-button variant="primary" type="submit">Create</x-button>

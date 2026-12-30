@@ -23,7 +23,7 @@ class PropertyController extends Controller
         $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'type' => ['nullable', 'in:house,land,apartment,commercial,condominium,villa'],
-            'status' => ['nullable', 'in:available,reserved,sold,draft'],
+            'status' => ['nullable', 'in:'.implode(',', array_keys(\App\Models\Property::STATUSES))],
             'listing_type' => ['nullable', 'in:sale,rent'],
             'location_id' => ['nullable', 'integer'],
             'min_price' => ['nullable', 'numeric'],

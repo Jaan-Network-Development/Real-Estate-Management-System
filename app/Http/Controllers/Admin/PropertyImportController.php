@@ -77,7 +77,7 @@ class PropertyImportController extends Controller
                 'size_value' => (float) ($data['size_value'] ?? 0),
                 'size_unit' => ($data['size_unit'] ?? 'sqft') === 'perches' ? 'perches' : 'sqft',
                 'price' => (float) ($data['price'] ?? 0),
-                'status' => in_array($data['status'] ?? null, ['available', 'reserved', 'sold', 'draft'], true) ? $data['status'] : 'draft',
+                'status' => in_array($data['status'] ?? null, array_keys(Property::STATUSES), true) ? $data['status'] : 'draft',
                 'bedrooms' => ($data['bedrooms'] ?? '') !== '' ? (int) $data['bedrooms'] : null,
                 'bathrooms' => ($data['bathrooms'] ?? '') !== '' ? (int) $data['bathrooms'] : null,
                 'listed_date' => ! empty($data['listed_date']) ? $data['listed_date'] : now(),

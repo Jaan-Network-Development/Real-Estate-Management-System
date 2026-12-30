@@ -1,0 +1,5 @@
+<div style="margin-top:16px;"><x-form.label for="source">Lead source</x-form.label><x-form.select name="source" :value="$customer->source" placeholder="— Unknown —" :options="\App\Models\Inquiry::SOURCES" /></div>
+<div style="margin-top:16px;"><x-form.label for="lead_status">Lead status</x-form.label><x-form.select name="lead_status" :value="$customer->lead_status ?: 'new'" :options="\App\Models\Customer::LEAD_STATUSES" /></div>
+<div style="margin-top:16px;"><x-form.label for="preferred_contact">Preferred contact method</x-form.label><x-form.select name="preferred_contact" :value="$customer->preferred_contact" placeholder="— Any —" :options="\App\Models\Customer::CONTACT_METHODS" /></div>
+<div style="margin-top:16px;"><x-form.label for="assigned_to">Assigned agent</x-form.label><x-form.select name="assigned_to" :value="$customer->assigned_to" placeholder="— Unassigned —" :options="$agents->pluck('name', 'id')" /></div>
+<div style="margin-top:16px;"><x-form.label for="follow_up_on">Next follow-up</x-form.label><x-form.input type="date" name="follow_up_on" :value="optional($customer->follow_up_on)->format('Y-m-d')" /></div>

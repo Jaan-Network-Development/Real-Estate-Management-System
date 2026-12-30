@@ -45,6 +45,7 @@ class PublicInquiryController extends Controller
                     'property_id' => $propertyId,
                     'message' => $reference && ! $propertyId ? "[{$reference}] {$data['message']}" : $data['message'],
                     'status' => 'new',
+                    'source' => 'website',
                 ]);
             });
         }

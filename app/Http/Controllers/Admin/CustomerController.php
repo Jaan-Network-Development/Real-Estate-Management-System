@@ -4,6 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
+use App\Models\Inquiry;
+use App\Models\User;
+use App\Support\Tenancy;
+use Illuminate\Validation\Rule;
 use App\Models\Location;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,7 +35,7 @@ class CustomerController extends Controller
 
     public function create(): View
     {
-        return view('admin.customers.create', ['customer' => new Customer]);
+        return view('admin.customers.create', ['customer' => new Customer, 'agents' => User::inCurrentAgency()->orderBy('name')->get(['id', 'name'])]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -40,9 +44,14 @@ class CustomerController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:255'],
+            'source' => ['nullable', Rule::in(array_keys(Inquiry::SOURCES))],
+            'preferred_contact' => ['nullable', Rule::in(array_keys(Customer::CONTACT_METHODS))],
+            'lead_status' => ['nullable', Rule::in(array_keys(Customer::LEAD_STATUSES))],
+            'assigned_to' => ['nullable', Rule::exists('users', 'id')->where('agency_id', Tenancy::id())],
+            'follow_up_on' => ['nullable', 'date'],
         ]);
 
-        Customer::create($data);
+        Customer::create($data + ['lead_status' => 'new']);
 
         return redirect()->route('admin.customers.index')->with('success', 'Customer added.');
     }
@@ -51,7 +60,7 @@ class CustomerController extends Controller
     {
         $customer->load('bookings.property');
 
-        return view('admin.customers.edit', ['customer' => $customer, 'locations' => Location::orderBy('name')->get()]);
+        return view('admin.customers.edit', ['customer' => $customer, 'agents' => User::inCurrentAgency()->orderBy('name')->get(['id', 'name']), 'locations' => Location::orderBy('name')->get()]);
     }
 
     public function update(Request $request, Customer $customer): RedirectResponse
@@ -60,6 +69,11 @@ class CustomerController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:255'],
+            'source' => ['nullable', Rule::in(array_keys(Inquiry::SOURCES))],
+            'preferred_contact' => ['nullable', Rule::in(array_keys(Customer::CONTACT_METHODS))],
+            'lead_status' => ['nullable', Rule::in(array_keys(Customer::LEAD_STATUSES))],
+            'assigned_to' => ['nullable', Rule::exists('users', 'id')->where('agency_id', Tenancy::id())],
+            'follow_up_on' => ['nullable', 'date'],
         ]);
 
         $customer->update($data);

@@ -138,6 +138,18 @@
         </div>
     </x-card>
 
+    @if($myTasks->isNotEmpty() || $followUps->isNotEmpty())
+        <x-card style="margin-bottom:16px;">
+            <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Needs attention today</div>
+            @foreach($myTasks as $task)
+                <div style="font-size:13px;padding:6px 0;border-bottom:1px solid #D3DCE6;"><a href="{{ route('admin.tasks.index') }}" style="color:inherit;">Task: {{ $task->title }}</a> <span style="color:{{ $task->isOverdue() ? '#B42318' : '#526071' }};">· {{ $task->due_on->format('j M') }}</span></div>
+            @endforeach
+            @foreach($followUps as $inquiry)
+                <div style="font-size:13px;padding:6px 0;border-bottom:1px solid #D3DCE6;"><a href="{{ route('admin.inquiries.index') }}" style="color:inherit;">Follow up with {{ $inquiry->name }}</a> <span style="color:#B42318;">· {{ $inquiry->follow_up_on->format('j M') }}</span></div>
+            @endforeach
+        </x-card>
+    @endif
+
     {{-- listings + activity --}}
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">
         <x-card>

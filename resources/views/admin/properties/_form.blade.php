@@ -76,11 +76,26 @@
     <div style="display:flex;flex-direction:column;gap:16px;">
         <x-card>
             <x-form.label for="status" required>Status</x-form.label>
-            <x-form.select name="status" :value="$property->status ?: 'draft'" :options="['draft' => 'Draft', 'available' => 'Available', 'reserved' => 'Reserved', 'sold' => 'Sold']" />
+            <x-form.select name="status" :value="$property->status ?: 'draft'" :options="\App\Models\Property::STATUSES" />
 
             <div style="margin-top:16px;">
                 <x-form.label for="price" required>Price (LKR)</x-form.label>
                 <x-form.input type="number" step="0.01" name="price" :value="$property->price" />
+            </div>
+
+            <div style="margin-top:16px;">
+                <x-form.label for="rental_price">Rental price / month (LKR)</x-form.label>
+                <x-form.input type="number" step="0.01" name="rental_price" :value="$property->rental_price" />
+            </div>
+
+            <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;">
+                <input type="hidden" name="negotiable" value="0">
+                <input type="checkbox" name="negotiable" value="1" @checked(old('negotiable', $property->negotiable))> Price is negotiable
+            </label>
+
+            <div style="margin-top:16px;">
+                <x-form.label for="address">Address</x-form.label>
+                <x-form.input name="address" :value="$property->address" />
             </div>
 
             <div style="margin-top:16px;">

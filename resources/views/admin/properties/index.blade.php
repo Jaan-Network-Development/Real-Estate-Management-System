@@ -27,7 +27,7 @@
         @endif
 
         <div class="flex gap-2 overflow-x-auto pb-1">
-            @foreach(['' => 'All', 'available' => 'Available', 'reserved' => 'Reserved', 'sold' => 'Sold', 'draft' => 'Draft'] as $key => $label)
+            @foreach(['' => 'All'] + \App\Models\Property::STATUSES as $key => $label)
                 @php $active = ($filters['status'] ?? '') === $key; @endphp
                 <a href="{{ request()->fullUrlWithQuery(['status' => $key ?: null, 'page' => null]) }}" @class(['chip', 'chip-active' => $active]) @if($active) aria-current="true" @endif>{{ $label }} {{ $key === '' ? $statusCounts->sum() : $statusCounts->get($key, 0) }}</a>
             @endforeach

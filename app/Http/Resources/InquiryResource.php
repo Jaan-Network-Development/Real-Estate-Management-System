@@ -22,6 +22,8 @@ class InquiryResource extends JsonResource
             'contact' => $this->contact,
             'message' => $this->message,
             'status' => $this->status,
+            'source' => $this->source,
+            'follow_up_on' => $this->follow_up_on?->toDateString(),
             'created_at' => $this->created_at?->toIso8601String(),
             'property' => $this->whenLoaded('property', fn () => $this->property ? [
                 'id' => $this->property->id,

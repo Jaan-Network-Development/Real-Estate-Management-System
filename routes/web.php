@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StaffProfileController;
+use App\Http\Controllers\Admin\TaskController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Platform\AgencyController;
 use App\Http\Controllers\ProfileController;
@@ -51,6 +52,10 @@ Route::middleware(['auth', 'throttle:app', 'role:super_admin'])->prefix('platfor
 
 Route::middleware(['auth', 'throttle:app', 'agency'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('permission:dashboard.view')->name('dashboard');
+    Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
+    Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
+    Route::post('/tasks/{task}/complete', [TaskController::class, 'complete'])->name('tasks.complete');
+    Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
     Route::get('/staff/{user}', [StaffProfileController::class, 'show'])->name('staff.show');
     Route::get('/staff/{user}/photo', [StaffProfileController::class, 'photo'])->name('staff.photo');
     Route::post('/staff/{user}/photo', [StaffProfileController::class, 'storePhoto'])->middleware('throttle:10,1')->name('staff.photo.store');
@@ -64,6 +69,7 @@ Route::middleware(['auth', 'throttle:app', 'agency'])->prefix('admin')->name('ad
 
     Route::middleware('permission:customers.manage')->group(function () {
         Route::put('/customers/{customer}/requirements', [ClientRequirementController::class, 'update'])->name('customers.requirements');
+        Route::post('/customers/{customer}/notes', [ClientRequirementController::class, 'storeNote'])->name('customers.notes');
         Route::post('/customers/{customer}/calls', [ClientRequirementController::class, 'storeCall'])->name('customers.calls');
     });
 

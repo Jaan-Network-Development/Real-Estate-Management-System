@@ -102,6 +102,10 @@
                     <span x-show="sidebarExpanded || mobileNav" x-cloak>Customers</span>
                 </x-sidebar-link>
                 @endif
+                <x-sidebar-link route="admin.tasks.index">
+                    <div style="width:16px;height:16px;border:2px solid currentColor;border-radius:4px;flex-shrink:0;"></div>
+                    <span x-show="sidebarExpanded || mobileNav" x-cloak>Tasks &amp; Reminders</span>
+                </x-sidebar-link>
                 @if(auth()->user()->hasPermission('inquiries.manage'))
                 <x-sidebar-link route="admin.inquiries.index">
                     <div style="width:16px;height:16px;display:flex;align-items:flex-end;gap:2px;flex-shrink:0;">

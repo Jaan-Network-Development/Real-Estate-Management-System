@@ -110,7 +110,7 @@ class PropertyController extends Controller
             return Property::create([
                 ...$request->safe()->except(['categories', 'amenities']),
                 'reference_code' => $this->nextReferenceCode(),
-                'sold_at' => $request->input('status') === 'sold' ? now() : null,
+                'sold_at' => in_array($request->input('status'), Property::CLOSED, true) ? now() : null,
             ]);
         });
 
@@ -129,7 +129,7 @@ class PropertyController extends Controller
      */
     public function show(Property $property): View
     {
-        $property->load(['location', 'agent', 'categories', 'amenities', 'bookings.customer']);
+        $property->load(['location', 'agent', 'categories', 'amenities', 'bookings.customer', 'statusHistory.user']);
 
         return view('admin.properties.show', ['property' => $property]);
     }
@@ -157,7 +157,7 @@ class PropertyController extends Controller
     {
         $property->update([
             ...$request->safe()->except(['categories', 'amenities']),
-            'sold_at' => $request->input('status') === 'sold' ? ($property->sold_at ?? now()) : null,
+            'sold_at' => in_array($request->input('status'), Property::CLOSED, true) ? ($property->sold_at ?? now()) : null,
         ]);
 
         $property->categories()->sync($request->input('categories', []));

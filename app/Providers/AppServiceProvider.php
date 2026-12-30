@@ -58,7 +58,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'brandName' => Setting::get('site_name') ?: config('app.name'),
                 'portfolioValue' => $user->hasPermission('properties.view')
-                    ? (float) Property::query()->whereIn('status', ['available', 'reserved'])->sum('price')
+                    ? (float) Property::query()->whereIn('status', ['available', 'reserved', 'negotiation'])->sum('price')
                     : null,
             ]);
         });

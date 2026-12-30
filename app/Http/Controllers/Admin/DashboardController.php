@@ -93,7 +93,13 @@ class DashboardController extends Controller
             ->take(4)
             ->values();
 
+        $me = auth()->user();
+        $myTasks = \App\Models\Task::open()->where('due_on', '<=', today())->when(! $me->isAdmin(), fn ($q) => $q->where('user_id', $me->id))->orderBy('due_on')->take(6)->get();
+        $followUps = Inquiry::where('status', '!=', 'attended')->whereNotNull('follow_up_on')->where('follow_up_on', '<=', today())->orderBy('follow_up_on')->take(6)->get();
+
         return view('admin.dashboard.index', [
+            'myTasks' => $myTasks,
+            'followUps' => $followUps,
             'totalProperties' => $totalProperties,
             'available' => $available,
             'reserved' => $reserved,
