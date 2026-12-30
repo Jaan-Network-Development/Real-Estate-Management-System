@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $agency = Agency::query()->firstOrCreate(
-            ['name' => 'JAAN Estates'],
+            ['name' => 'Property Agent Pro'],
             ['plan_id' => Plan::query()->where('name', 'Enterprise')->value('id')]
         );
 

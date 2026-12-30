@@ -25,7 +25,7 @@ class FacebookPostFactory extends Factory
             'agency_id' => $this->defaultAgency(),
             'property_id' => Property::factory(),
             'caption' => fake()->paragraph(2),
-            'hashtags' => '#SriLankaRealEstate, #JAANEstates',
+            'hashtags' => '#SriLankaRealEstate, #PropertyAgentPro',
             'image_paths' => null,
             'status' => 'draft',
             'scheduled_at' => null,

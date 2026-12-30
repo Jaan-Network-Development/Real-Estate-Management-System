@@ -41,7 +41,7 @@
 
                 <div style="margin-top:16px;">
                     <x-form.label for="hashtags">Hashtags (comma separated)</x-form.label>
-                    <x-form.input name="hashtags" placeholder="#SriLankaRealEstate, #JAANEstates" />
+                    <x-form.input name="hashtags" placeholder="#SriLankaRealEstate, #PropertyAgentPro" />
                 </div>
 
                 <div style="margin-top:16px;">

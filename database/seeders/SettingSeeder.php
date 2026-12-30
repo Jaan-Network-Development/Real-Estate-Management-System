@@ -13,7 +13,7 @@ class SettingSeeder extends Seeder
     public function run(): void
     {
         $defaults = [
-            'site_name' => 'JAAN Estates',
+            'site_name' => 'Property Agent Pro',
             'currency' => 'LKR',
             'contact_email' => 'admin@jaanestates.test',
             'timezone' => 'Asia/Colombo',

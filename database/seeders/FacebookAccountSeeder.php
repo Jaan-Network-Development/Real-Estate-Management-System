@@ -13,7 +13,7 @@ class FacebookAccountSeeder extends Seeder
     public function run(): void
     {
         FacebookAccount::query()->firstOrCreate([], [
-            'page_name' => 'JAAN Estates',
+            'page_name' => 'Property Agent Pro',
             'follower_count' => 24800,
             'connected' => true,
         ]);

@@ -22,7 +22,7 @@ class FacebookAccountFactory extends Factory
     {
         return [
             'agency_id' => $this->defaultAgency(),
-            'page_name' => 'JAAN Estates',
+            'page_name' => 'Property Agent Pro',
             'follower_count' => fake()->numberBetween(5000, 30000),
             'connected' => true,
         ];
